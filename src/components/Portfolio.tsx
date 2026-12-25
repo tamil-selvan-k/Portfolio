@@ -110,7 +110,7 @@ const experiences = [
     role: "Software Development Engineer Intern",
     period: "Aug 2026 — Present",
     kind: "Internship",
-    description: "Owned and shipped SODAK's education and training management platform at sodakedutech.in, now serving thousands of users daily. Also contributing to the company's AI-powered placement-readiness platform.",
+    description: "Owned and shipped SODAK's education and training management platform, now serving thousands of users daily. Also contributing to the company's AI-powered placement-readiness platform.",
     points: [
       "Owned end-to-end delivery of the education and training management site at sodakedutech.in, taking core workflows from implementation through production release.",
       "Built and shipped PostgreSQL-backed application workflows with Next.js for day-to-day use by thousands of people.",
@@ -419,7 +419,10 @@ function Portfolio() {
                   <article className="experience-card">
                     <div className="experience-rail" aria-hidden="true"><span className="experience-index">0{index + 1}</span><span className="experience-node" /><span className="experience-date">{item.period}</span></div>
                     <div className="experience-panel">
-                      <div className="experience-header"><div><p className="company-name">{item.company}</p><h3>{item.role}</h3></div><span className="role-kind">{item.kind}</span></div>
+                      <div className="experience-header"><div><p className="company-name">
+                            {item.company}
+                            {item.company === "SODAK Technology" ? <> · <a href="https://sodakedutech.in/" target="_blank" rel="noreferrer">sodakedutech.in <ExternalLink size={11} /></a></> : null}
+                          </p><h3>{item.role}</h3></div><span className="role-kind">{item.kind}</span></div>
                       <p className="experience-summary">{item.description}</p>
                       <ul className="experience-points">{item.points.map((point) => <li key={point}>{point}</li>)}</ul>
                       <div className="tag-row experience-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
