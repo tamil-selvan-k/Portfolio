@@ -498,9 +498,25 @@ function Portfolio() {
               <div className="credential-group">
                 <div className="section-kicker"><span>06</span><i />RECOGNITION</div>
                 <h3>Certifications & achievements.</h3>
-                <div className="credential-item"><b>Oracle Cloud Infrastructure 2025</b><span>Foundations Associate · Oracle</span></div>
+                <div className="credential-item">
+                  <b>Redis Associate Developer</b>
+                  <span>Redis · Professional certification</span>
+                  <a href="https://credentials.redis.io/cfbeb5b8-fd2f-4ed4-839c-e19e7e61c4c2#acc.YJUo0jKl" target="_blank" rel="noreferrer">View verified credential <ExternalLink size={12} /></a>
+                </div>
+                <div className="credential-item">
+                  <b>Oracle Cloud Infrastructure 2025</b>
+                  <span>Foundations Associate · Oracle</span>
+                  <a href="https://drive.google.com/file/d/1hUkYj1vBJDdp-ZuJ3ESf_zteUcsLhEt9/view?usp=drive_link" target="_blank" rel="noreferrer">View certificate <ExternalLink size={12} /></a>
+                </div>
+                <div className="credential-item">
+                  <b>Top 50 Mentors — GSSoC 2026</b>
+                  <span>Recognised among the programme's Top 50 mentors · Mentor & Ambassador</span>
+                  <div className="credential-links">
+                    <a href="https://gssoc.girlscript.org/profile/f2576802-5ac9-4e33-a0fd-384647dcb92e" target="_blank" rel="noreferrer">Mentor profile <ExternalLink size={12} /></a>
+                    <a href="https://gssoc.girlscript.org/verify/GSSOC26-MEN-46-ILLF" target="_blank" rel="noreferrer">Verify recognition <ExternalLink size={12} /></a>
+                  </div>
+                </div>
                 <div className="credential-item"><b>1st Place — Coding Competition</b><span>University-level · 1,000+ participants</span></div>
-                <div className="credential-item"><b>GSSoC Mentor & Ambassador</b><span>Open-source mentorship</span></div>
                 <div className="credential-item"><b>OSCI Campus Lead</b><span>Open Source Connect India</span></div>
               </div>
               <div className="education-panel">
