@@ -16,6 +16,7 @@ if (!template.includes('<div id="root"></div>')) {
 const vite = await createServer({
   configFile: path.join(rootDir, "vite.config.ts"),
   root: rootDir,
+  mode: "production",
   server: { middlewareMode: true },
   appType: "custom",
   logLevel: "error"
