@@ -319,7 +319,7 @@ function Portfolio() {
               <Reveal delay={0.08}>
                 <p className="hero-pretitle">SOFTWARE ENGINEER · FULL-STACK DEVELOPMENT</p>
                 <h1>Hi, I'm<br /><span>Tamil Selvan.</span></h1>
-                <p className="hero-lede">I build dependable software for real workflows.</p>
+                <p className="hero-lede">I build dependable software for <span>real workflows.</span></p>
                 <p className="hero-description">I enjoy working across product interfaces, backend services, data systems, and the engineering decisions that connect them.</p>
               </Reveal>
               <Reveal delay={0.16}>
@@ -333,17 +333,21 @@ function Portfolio() {
                 <div className="hero-facts">
                   <div><strong>9.03</strong><span>CGPA / B.Tech IT</span></div>
                   <div><strong>2,000+</strong><span>Problems solved</span></div>
-                  <div><strong>05</strong><span>Selected projects</span></div>
+                  <div><strong>{String(projects.length).padStart(2, "0")}</strong><span>Selected projects</span></div>
                 </div>
               </Reveal>
             </div>
             <Reveal className="hero-visual" delay={0.18}>
-              <motion.div className="portrait-frame" whileHover={reducedMotion ? undefined : { y: -6, rotate: 0.8 }} transition={{ type: "spring", stiffness: 180, damping: 18 }}>
-                <div className="portrait-top"><span>PROFILE / 01</span><span>CHENNAI, IN</span></div>
-                <img src="/profile.webp" alt="Portrait of Tamil Selvan K" width="640" height="640" fetchPriority="high" />
-                <div className="portrait-caption"><span>Curious by nature.<br /><b>Engineer by practice.</b></span><span className="portrait-index">TS / 26</span></div>
-              </motion.div>
-              <div className="visual-note"><span className="note-line" /> Exploring the space between product and systems</div>
+              <div className="portrait-stage">
+                <div className="portrait-orbit" aria-hidden="true" />
+                <span className="portrait-accent-dot" aria-hidden="true" />
+                <motion.div className="portrait-frame" whileHover={reducedMotion ? undefined : { y: -5, scale: 1.015 }} transition={{ type: "spring", stiffness: 180, damping: 20 }}>
+                  <img src="/profile.webp" alt="Portrait of Tamil Selvan K" width="640" height="640" fetchPriority="high" />
+                </motion.div>
+                <div className="portrait-meta portrait-meta-top"><span>PROFILE / 01</span><span>CHENNAI, INDIA</span></div>
+                <div className="portrait-meta portrait-meta-bottom"><span className="portrait-meta-dot" /><span>FULL-STACK · SYSTEMS</span></div>
+              </div>
+              <div className="visual-note"><span className="note-line" /> PRODUCT ENGINEERING · BACKEND SYSTEMS</div>
             </Reveal>
           </div>
           <div className="hero-bottom page-container"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /><span>01 — 08</span></div>
