@@ -197,6 +197,7 @@ function Portfolio() {
 
   useEffect(() => {
     document.documentElement.style.colorScheme = theme;
+    document.documentElement.classList.toggle("dark", theme === "dark");
     const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (themeColor) themeColor.content = theme === "dark" ? "#101717" : "#f7f5f0";
   }, [theme]);
@@ -363,7 +364,7 @@ function Portfolio() {
                 <div className="portrait-orbit" aria-hidden="true" />
                 <span className="portrait-accent-dot" aria-hidden="true" />
                 <motion.div className="portrait-frame" whileHover={reducedMotion ? undefined : { y: -5, scale: 1.015 }} transition={{ type: "spring", stiffness: 180, damping: 20 }}>
-                  <img src="/profile.webp" alt="Portrait of Tamil Selvan K" width="640" height="640" fetchPriority="high" />
+                  <img src="/profile.webp" alt="Tamil Selvan K, software engineer in Chennai, India" width="640" height="640" fetchPriority="high" decoding="async" />
                 </motion.div>
                 <div className="portrait-meta portrait-meta-top"><span>PROFILE / 01</span><span>CHENNAI, INDIA</span></div>
                 <div className="portrait-meta portrait-meta-bottom"><span className="portrait-meta-dot" /><span>FULL-STACK · SYSTEMS</span></div>
@@ -419,12 +420,18 @@ function Portfolio() {
                   <article className="experience-card">
                     <div className="experience-rail" aria-hidden="true"><span className="experience-index">0{index + 1}</span><span className="experience-node" /><span className="experience-date">{item.period}</span></div>
                     <div className="experience-panel">
-                      <div className="experience-header"><div><p className="company-name">
-                            {item.company}
-                            {item.company === "SODAK Technology" ? <> · <a href="https://sodakedutech.in/" target="_blank" rel="noreferrer">sodakedutech.in <ExternalLink size={11} /></a></> : null}
-                          </p><h3>{item.role}</h3></div><span className="role-kind">{item.kind}</span></div>
+                      <div className="experience-header"><div><p className="company-name">{item.company}</p><h3>{item.role}</h3></div><span className="role-kind">{item.kind}</span></div>
                       <p className="experience-summary">{item.description}</p>
-                      <ul className="experience-points">{item.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                      <ul className="experience-points">
+                        {item.points.map((point, pointIndex) => (
+                          <li key={point}>
+                            {point}
+                            {item.company === "SODAK Technology" && pointIndex === 0 ? (
+                              <> <a href="https://sodakedutech.in/" target="_blank" rel="noreferrer" aria-label="Visit the education and training management platform I built at SODAK Technology">View shipped platform <ExternalLink size={11} /></a></>
+                            ) : null}
+                          </li>
+                        ))}
+                      </ul>
                       <div className="tag-row experience-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                     </div>
                   </article>
