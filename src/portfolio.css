@@ -7,7 +7,7 @@
   --subtle: #8d938e;
   --line: #e8e2d9;
   --line-strong: #d8cbbb;
-  --accent: #c8753e;
+  --accent: #a65325;
   --accent-ink: #fffaf5;
   --header: rgba(247, 245, 240, .91);
   background: var(--page);
@@ -517,4 +517,4 @@
   .portrait-meta-bottom { right: -1%; }
   .portrait-frame { border-width: 5px; }
 }
-
+.boot-content h2 em { color: var(--accent); }
