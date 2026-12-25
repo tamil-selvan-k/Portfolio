@@ -30,7 +30,6 @@ type Project = {
   imageAlt: string;
   repo: string;
   live?: string;
-  featured?: boolean;
 };
 
 const projects: Project[] = [
@@ -47,8 +46,7 @@ const projects: Project[] = [
     stack: ["React", "Node.js", "PostgreSQL", "Redis", "Groq"],
     image: "/screenshots/placement-readiness-platform.png",
     imageAlt: "Placement Readiness Platform interface",
-    repo: "https://github.com/tamil-selvan-k/communication-readiness-platform",
-    featured: true
+    repo: "https://github.com/tamil-selvan-k/communication-readiness-platform"
   },
   {
     number: "02",
@@ -84,21 +82,6 @@ const projects: Project[] = [
   },
   {
     number: "04",
-    name: "QuiZz",
-    category: "Full-stack · Assessments",
-    summary: "An online assessment platform for schools and universities, with an emphasis on dependable sessions and results.",
-    details: [
-      "Built the assessment flow across the MERN stack with session management and result tracking.",
-      "Used stress testing and high-level design principles to examine concurrent usage."
-    ],
-    stack: ["React", "Node.js", "Express", "MongoDB"],
-    image: "/screenshots/quizz.png",
-    imageAlt: "QuiZz online assessment interface",
-    repo: "https://github.com/tamil-selvan-k/Quizz",
-    live: "https://quizz-6.netlify.app/"
-  },
-  {
-    number: "05",
     name: "Tekh-bot",
     category: "AI · Learning assistant",
     summary: "A technical learning assistant that combines retrieval, search, and language-model orchestration.",
@@ -197,7 +180,6 @@ function Portfolio() {
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("now");
-  const [showTop, setShowTop] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
   const BACKEND = import.meta.env.VITE_BACKEND_URL?.replace(/\/$/, "");
@@ -227,12 +209,8 @@ function Portfolio() {
       observer.observe(node);
       return observer;
     });
-    const onScroll = () => setShowTop(window.scrollY > window.innerHeight * 0.7);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
     return () => {
       observers.forEach((observer) => observer.disconnect());
-      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
@@ -414,10 +392,12 @@ function Portfolio() {
               {experiences.map((item, index) => (
                 <Reveal key={item.company} delay={index * 0.08}>
                   <article className="experience-card">
-                    <div className="experience-meta"><span>{item.period}</span><span className="role-kind">{item.kind}</span></div>
-                    <div className="experience-content">
-                      <div><h3>{item.role}</h3><p className="company-name">{item.company}</p></div>
-                      <div className="experience-detail"><p>{item.description}</p><ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul><div className="tag-row">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div>
+                    <div className="experience-rail" aria-hidden="true"><span className="experience-index">0{index + 1}</span><span className="experience-node" /><span className="experience-date">{item.period}</span></div>
+                    <div className="experience-panel">
+                      <div className="experience-header"><div><p className="company-name">{item.company}</p><h3>{item.role}</h3></div><span className="role-kind">{item.kind}</span></div>
+                      <p className="experience-summary">{item.description}</p>
+                      <ul className="experience-points">{item.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                      <div className="tag-row experience-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                     </div>
                   </article>
                 </Reveal>
@@ -432,10 +412,10 @@ function Portfolio() {
             <div className="project-list">
               {projects.map((project, index) => (
                 <Reveal key={project.number} delay={index * 0.055}>
-                  <article className={"project-card" + (project.featured ? " project-featured" : "")}>
+                  <article className="project-card">
                     <div className="project-image-wrap">
                       <img src={project.image} alt={project.imageAlt} loading="lazy" />
-                      <span className="project-number">{project.number} / 05</span>
+                      <span className="project-number">{project.number} / 04</span>
                     </div>
                     <div className="project-content">
                       <div className="project-overline">{project.category}</div>
@@ -566,13 +546,13 @@ function Portfolio() {
         </div>
       </footer>
 
-      <AnimatePresence>
-        {showTop ? (
-          <motion.button className="floating-top" type="button" aria-label="Back to top" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} onClick={() => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" })}>
-            <ArrowUp size={17} />
-          </motion.button>
-        ) : null}
-      </AnimatePresence>
+      <motion.button className="floating-top" type="button" aria-label="Back to top" title="Scroll progress — click to return to top" onClick={() => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" })}>
+        <svg className="top-progress-ring" viewBox="0 0 48 48" aria-hidden="true">
+          <circle className="top-progress-track" cx="24" cy="24" r="21" />
+          <motion.circle className="top-progress-value" cx="24" cy="24" r="21" style={{ pathLength: scrollYProgress }} />
+        </svg>
+        <ArrowUp size={17} />
+      </motion.button>
     </div>
   );
 }
