@@ -110,9 +110,9 @@ const experiences = [
     role: "Software Development Engineer Intern",
     period: "Aug 2026 — Present",
     kind: "Internship",
-    description: "Owned and shipped SODAK's education and training management platform, now serving thousands of users daily. Also contributing to the company's AI-powered placement-readiness platform.",
+    description: "Owned and shipped SODAK's education and training management platform at sodakedutech.in, now serving thousands of users daily. Also contributing to the company's AI-powered placement-readiness platform.",
     points: [
-      "Owned end-to-end delivery of the education and training management site, taking core workflows from implementation through production release.",
+      "Owned end-to-end delivery of the education and training management site at sodakedutech.in, taking core workflows from implementation through production release.",
       "Built and shipped PostgreSQL-backed application workflows with Next.js for day-to-day use by thousands of people.",
       "Contributing to the AI placement-readiness platform, shaping the end-to-end interview flow and assessment experience."
     ],
