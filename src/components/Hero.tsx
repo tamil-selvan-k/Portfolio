@@ -242,7 +242,7 @@ const Hero = () => {
                 className="relative h-full w-full rounded-2xl overflow-hidden border border-white/10 bg-card/50 backdrop-blur-sm shadow-2xl"
               >
                 <img
-                  src="/Tamil_portfolio_landing.JPG"
+                  src="/tamil_img.webp"
                   alt="Tamil Selvan K"
                   width={384}
                   height={384}

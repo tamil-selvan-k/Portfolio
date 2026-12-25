@@ -367,7 +367,7 @@ function Portfolio() {
                 <div className="portrait-orbit" aria-hidden="true" />
                 <span className="portrait-accent-dot" aria-hidden="true" />
                 <motion.div className="portrait-frame" whileHover={reducedMotion ? undefined : { y: -5, scale: 1.015 }} transition={{ type: "spring", stiffness: 180, damping: 20 }}>
-                  <img src="/profile.webp" alt="Tamil Selvan K, software engineer in Chennai, India" width="640" height="640" decoding="async" />
+                  <img src="/tamil_img.webp" alt="Tamil Selvan K, software engineer in Chennai, India" width="640" height="640" decoding="async" />
                 </motion.div>
                 <div className="portrait-meta portrait-meta-top"><span>PROFILE / 01</span><span>CHENNAI, INDIA</span></div>
                 <div className="portrait-meta portrait-meta-bottom"><span className="portrait-meta-dot" /><span>FULL-STACK · SYSTEMS</span></div>

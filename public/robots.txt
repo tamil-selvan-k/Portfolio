@@ -14,3 +14,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://tamilselvan-k.me/sitemap.xml
+Sitemap: https://tamil-selvan-k.vercel.app/sitemap.xml
