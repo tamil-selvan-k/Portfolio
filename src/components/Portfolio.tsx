@@ -326,7 +326,17 @@ function Portfolio() {
                 <div className="hero-links">
                   <a className="primary-link" href="#work">Explore selected work <ArrowDownRight size={17} /></a>
                   <a className="secondary-link" href="#contact">Get in touch <ArrowUpRightIcon /></a>
-                  <a className="secondary-link" href="/TamilSelvan_Resume.pdf" target="_blank" rel="noreferrer">Download résumé <ArrowDownRight size={14} /></a>
+                  <a
+                    className="secondary-link"
+                    href="https://drive.google.com/uc?export=download&id=1sGXtHb8jXvJ05WihHjgy4EZMPHNErusC"
+                    download="TamilSelvan_Resume.pdf"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      window.location.assign("https://drive.google.com/uc?export=download&id=1sGXtHb8jXvJ05WihHjgy4EZMPHNErusC");
+                    }}
+                  >
+                    Download résumé <ArrowDownRight size={14} />
+                  </a>
                 </div>
               </Reveal>
               <Reveal delay={0.22}>
@@ -461,6 +471,7 @@ function Portfolio() {
                 <a href="https://atcoder.jp/users/tamildev" target="_blank" rel="noreferrer">AtCoder <ExternalLink size={13} /></a>
                 <a href="https://codeforces.com/profile/Tamil_Selvan_K" target="_blank" rel="noreferrer">Codeforces <ExternalLink size={13} /></a>
                 <a href="https://www.geeksforgeeks.org/profile/tamil2007" target="_blank" rel="noreferrer">GeeksforGeeks <ExternalLink size={13} /></a>
+                <a href="https://www.hackerrank.com/profile/tamilselvan7" target="_blank" rel="noreferrer">HackerRank <ExternalLink size={13} /></a>
               </div>
             </Reveal>
           </div>
