@@ -41,61 +41,577 @@ const projects: Project[] = [
     summary: "A voice-first mock interview experience designed to help students practise, understand gaps, and prepare with direction.",
     details: [
       "Designed the end-to-end interview flow, including adaptive technical follow-ups and a clear separation between communication and technical assessment.",
-      "Structured the real-time voice workflow arouÕÈZ®Ëkºwµçkz»§Â+a…æş
-Ş§ûZŠWè­û¥–‹­¦ëZ[™\ˆ‚ˆ™]™X[ÙXİ[Û’XY[™È[X™\HŒˆˆ^YXœ›İÏH•ÒT‘HIÕ‘HÓÔ’ÑQˆ]OH‘^\šY[˜ÙKˆˆ\ØÜš\[ÛHÛÛšX][™ÈÈ›ÙXİË[\›İš[™ÈÛÜšÙ›İÜË[™X\›š[™È›İYÚ[]™\KˆˆÏÔ™]™X[‚ˆ]ˆÛ\ÜÓ˜[YOH™^\šY[˜ÙK[\İ‚ˆÙ^\šY[˜Ù\Ë›X\
+      "Structured the real-time voice workflow around streaming transcription, LLM-generated questions, and low-latency turn handling.",
+      "Planned post-interview analysis to turn observed evidence into actionable feedback and personalised learning paths."
+    ],
+    stack: ["React", "Node.js", "PostgreSQL", "Redis", "Groq"],
+    image: "/screenshots/placement-readiness-platform.png",
+    imageAlt: "AI placement readiness platform showing its interview and assessment interface",
+    repo: "https://github.com/tamil-selvan-k/communication-readiness-platform"
+  },
+  {
+    number: "02",
+    name: "DocGen",
+    category: "Developer tools Â· SaaS",
+    summary: "Documentation automation that follows repository changes instead of leaving documentation behind.",
+    details: [
+      "Connected GitHub OAuth and GitHub App permissions with repository-level access controls and webhook processing.",
+      "Designed an asynchronous pipeline for code analysis, validation, documentation updates, and pull-request creation.",
+      "Used Redis and BullMQ to separate background work from the user-facing workflow."
+    ],
+    stack: ["React", "TypeScript", "Node.js", "PostgreSQL", "Redis", "BullMQ"],
+    image: "/screenshots/docgen.png",
+    imageAlt: "DocGen dashboard for GitHub-driven code documentation automation",
+    repo: "https://github.com/tamil-selvan-k/DocGen",
+    live: "https://docgen-6.vercel.app/"
+  },
+  {
+    number: "03",
+    name: "GateZentry",
+    category: "Backend systems Â· API infrastructure",
+    summary: "An API access-control gateway built around predictable rate enforcement and operational visibility.",
+    details: [
+      "Implemented Token Bucket rate limiting with atomic Redis Lua scripts to keep concurrent requests consistent.",
+      "Separated repository, service, and controller responsibilities for a maintainable backend.",
+      "Added k6 load scenarios to exercise behaviour under concurrent traffic."
+    ],
+    stack: ["TypeScript", "Node.js", "Express", "Redis", "Prisma", "React"],
+    image: "/screenshots/api-rate-limiter.png",
+    imageAlt: "GateZentry API gateway dashboard for rate limiting and access control",
+    repo: "https://github.com/tamil-selvan-k/API-Gateway-Rate-Limiter",
+    live: "https://gatezentry.vercel.app/"
+  },
+  {
+    number: "04",
+    name: "Tekh-bot",
+    category: "AI Â· Learning assistant",
+    summary: "A technical learning assistant that combines retrieval, search, and language-model orchestration.",
+    details: [
+      "Used fuzzy matching and Levenshtein distance to improve query resolution.",
+      "Built a Flask API layer for retrieval, web search, and LLM orchestration."
+    ],
+    stack: ["JavaScript", "Python", "Flask"],
+    image: "/screenshots/tekh-bot.png",
+    imageAlt: "Tekh-bot technical learning assistant with retrieval and search",
+    repo: "https://github.com/tamil-selvan-k/Tekh-bot",
+    live: "https://tamil-selvan-k.github.io/Tekh-bot/client"
+  }
+];
 
-][K[™^
-HOˆ
-ˆ™]™X[Ù^O^Ú][K˜ÛÛ\[_H[^O^Ú[™^
-ˆŒO‚ˆ\XÛHÛ\ÜÓ˜[YOH™^\šY[˜ÙKXØ\™‚ˆ]ˆÛ\ÜÓ˜[YOH™^\šY[˜ÙK\˜Z[ˆ\šXKZY[HYHÜ[ˆÛ\ÜÓ˜[YOH™^\šY[˜ÙKZ[™^ŒÚ[™^
-È_OÜÜ[Ü[ˆÛ\ÜÓ˜[YOH™^\šY[˜ÙK[›ÙHˆÏÜ[ˆÛ\ÜÓ˜[YOH™^\šY[˜ÙKY]HÚ][Kœ\š[ÙOÜÜ[Ù]‚ˆ]ˆÛ\ÜÓ˜[YOH™^\šY[˜ÙK\[™[‚ˆ]ˆÛ\ÜÓ˜[YOH™^\šY[˜ÙKZXY\ˆ]Û\ÜÓ˜[YOH˜ÛÛ\[K[˜[YHÚ][K˜ÛÛ\[_OÜÏÚ][Kœ›Û_OÚÏÙ]Ü[ˆÛ\ÜÓ˜[YOHœ›ÛKZÚ[™Ú][KšÚ[™OÜÜ[Ù]‚ˆÛ\ÜÓ˜[YOH™^\šY[˜ÙK\İ[[X\HÚ][K™\ØÜš\[ÛŸOÜ‚ˆ[Û\ÜÓ˜[YOH™^\šY[˜ÙK\Ú[È‚ˆÚ][KœÚ[Ë›X\
+const skillGroups = [
+  { title: "Frontend", note: "Interfaces & experience", skills: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"] },
+  { title: "Backend", note: "Services & APIs", skills: ["Node.js", "Express", "REST APIs", "Authentication", "Worker threads"] },
+  { title: "Data & messaging", note: "Persistence & async work", skills: ["PostgreSQL", "MongoDB", "Redis", "BullMQ", "MySQL"] },
+  { title: "Infrastructure", note: "Build, ship & observe", skills: ["AWS", "Amplify", "EC2", "CI/CD", "Docker basics", "Linux", "Git"] }
+];
 
-Ú[Ú[[™^
-HOˆ
-ˆHÙ^O^ÜÚ[O‚ˆÜÚ[BˆÚ][K˜ÛÛ\[HOOH”ÓÑRÈXÚ›ÛÙŞHˆ	‰ˆÚ[[™^OOHÈ
-ˆˆH™YHšÎ‹ËÜÛÙZÙY]XÚš[‹Èˆ\™Ù]H—Ø›[šÈˆ™[H››Ü™Y™\œ™\ˆˆ\šXK[X™[H•š\Ú]HYXØ][Ûˆ[™˜Z[š[™ÈX[˜YÙ[Y[]›Ü›HHZ[]ÓÑRÈXÚ›ÛÙŞHœÛÙZÙY]XÚš[ˆ^\›˜[[šÈÚ^™O^ÌL_HÏØOÏ‚ˆ
-Hˆ[BˆÛO‚ˆ
-J_Bˆİ[‚ˆ]ˆÛ\ÜÓ˜[YOHYË\›İÈ^\šY[˜ÙK]YÜÈÚ][KYÜË›X\
+const experiences = [
+  {
+    company: "SODAK Technology",
+    role: "Software Development Engineer Intern",
+    period: "Aug 2026 â€” Present",
+    kind: "Internship",
+    description: "Owned and shipped SODAK's education and training management platform, now serving thousands of users daily. Also contributing to the company's AI-powered placement-readiness platform.",
+    points: [
+      "Owned end-to-end delivery of the education and training management site at sodakedutech.in, taking core workflows from implementation through production release.",
+      "Built and shipped PostgreSQL-backed application workflows with Next.js for day-to-day use by thousands of people.",
+      "Contributing to the AI placement-readiness platform, shaping the end-to-end interview flow and assessment experience."
+    ],
+    tags: ["Next.js", "PostgreSQL", "AWS Amplify", "CI/CD", "Agile"]
+  },
+  {
+    company: "Klickkit",
+    role: "Full Stack Developer Intern",
+    period: "Jun 2026 â€” Aug 2026",
+    kind: "Internship",
+    description: "Worked on product development and performance improvements across the application.",
+    points: [
+      "Implemented lazy loading and rendering optimisations, reducing reported page-load time by 25%.",
+      "Worked with React, Node.js, and Express across frontend and backend tasks.",
+      "Contributed to database improvements and cloud deployment work."
+    ],
+    tags: ["React", "Nuxt.js", "Node.js", "Express", "Performance"]
+  }
+];
 
-YÊHOˆÜ[ˆÙ^O^İYßOİYßOÜÜ[Š_OÙ]‚ˆÙ]‚ˆØ\XÛO‚ˆÔ™]™X[‚ˆ
-J_BˆÙ]‚ˆÙ]‚ˆÜÙXİ[Û‚‚ˆÙXİ[ÛˆYHÛÜšÈˆÛ\ÜÓ˜[YOHœÙXİ[Û‹X›ØÚÈ‚ˆ]ˆÛ\ÜÓ˜[YOHœYÙKXÛÛZ[™\ˆ‚ˆ™]™X[ÙXİ[Û’XY[™È[X™\HŒÈˆ^YXœ›İÏH”ÑSPÕQÓÔ’Èˆ]OH•ÛÜšÈÚ]H\œÜÙKˆˆ\ØÜš\[ÛHHÙ[Xİ[ÛˆÙˆŞ\İ[\È[™›ÙXİÈIİ™H\ÚYÛ™Y]™[ÜYÜˆÛÛšX]YËˆXXÚÛ™H]YÚYHÛÛY][™ÈX›İ]Z[[™ÈÛÙØ\™H]ÛÈ\ˆˆÏÔ™]™X[‚ˆ]ˆÛ\ÜÓ˜[YOHœ›Ú™Xİ[\İ‚ˆÜ›Ú™XİË›X\
+const approach = [
+  { index: "01", title: "Understand the workflow", copy: "Start with the user, the constraints, and the failure casesâ€”not the framework." },
+  { index: "02", title: "Make system behaviour explicit", copy: "Define boundaries, data ownership, concurrency expectations, and what happens when dependencies fail." },
+  { index: "03", title: "Verify the result", copy: "Use tests, realistic scenarios, and observable signals to check that a change works beyond the happy path." }
+];
 
-›Ú™Xİ[™^
-HOˆ
-ˆ™]™X[Ù^O^Ü›Ú™Xİ›[X™\ŸH[^O^Ú[™^
-ˆŒM_O‚ˆ\XÛHÛ\ÜÓ˜[YOHœ›Ú™XİXØ\™‚ˆ]ˆÛ\ÜÓ˜[YOHœ›Ú™XİZ[XYÙK]Ü˜\‚ˆ[YÈÜ˜Ï^Ü›Ú™Xİš[XYÙ_H[^Ü›Ú™Xİš[XYÙP[HØY[™ÏH›^HˆXÛÙ[™ÏH˜\Ş[˜ÈˆÚ^™\ÏHŠX^]ÚYˆÍŒ
-HLËLÈˆÏ‚ˆÜ[ˆÛ\ÜÓ˜[YOHœ›Ú™Xİ[[X™\ˆÜ›Ú™Xİ›[X™\ŸHÈÜÜ[‚ˆÙ]‚ˆ]ˆÛ\ÜÓ˜[YOHœ›Ú™XİXÛÛ[‚ˆ]ˆÛ\ÜÓ˜[YOHœ›Ú™Xİ[İ™\›[™HÜ›Ú™Xİ˜Ø]YÛÜ_OÙ]‚ˆÏÜ›Ú™Xİ›˜[Y_OÚÏ‚ˆÛ\ÜÓ˜[YOHœ›Ú™Xİ\İ[[X\HÜ›Ú™Xİœİ[[X\_OÜ‚ˆ[Û\ÜÓ˜[YOHœ›Ú™XİY]Z[ÈÜ›Ú™Xİ™]Z[Ë›X\
+function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  const reducedMotion = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.16 }}
+      transition={{ duration: reducedMotion ? 0 : 0.65, delay: reducedMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
-]Z[
-HOˆHÙ^O^Ù]Z[OÙ]Z[OÛOŠ_Oİ[‚ˆ]ˆÛ\ÜÓ˜[YOHYË\›İÈ›Ú™Xİ]YÜÈÜ›Ú™XİœİXÚË›X\
+function SectionHeading({ number, eyebrow, title, description }: { number: string; eyebrow: string; title: string; description?: string }) {
+  return (
+    <div className="section-heading">
+      <div className="section-kicker"><span>{number}</span><i />{eyebrow}</div>
+      <h2>{title}</h2>
+      {description ? <p>{description}</p> : null}
+    </div>
+  );
+}
 
-YÊHOˆÜ[ˆÙ^O^İYßOİYßOÜÜ[Š_OÙ]‚ˆ]ˆÛ\ÜÓ˜[YOHœ›Ú™XİXXİ[ÛœÈ‚ˆÜ›Ú™Xİ›]™HÈH™Y^Ü›Ú™Xİ›]™_H\™Ù]H—Ø›[šÈˆ™[H››Ü™Y™\œ™\ˆ“]™H›Ú™Xİ^\›˜[[šÈÚ^™O^ÌMHÏØOˆˆ[BˆH™Y^Ü›Ú™Xİœ™\ßH\™Ù]H—Ø›[šÈˆ™[H››Ü™Y™\œ™\ˆ”Ûİ\˜ÙHÛÙHÚ]XˆÚ^™O^ÌMHÏØO‚ˆÙ]‚ˆÙ]‚ˆØ\XÛO‚ˆÔ™]™X[‚ˆ
-J_BˆÙ]‚ˆ™]™X[Û\ÜÓ˜[YOH›[Ü™K]ÛÜšÈÜ[“SÔ‘HVT’SQS•È	ˆÓÓ•’P•USÓ”ÏÜÜ[H™YHšÎ‹ËÙÚ]X‹˜ÛÛKİ[Z[\Ù[˜[‹ZÏİX\™\ÜÚ]ÜšY\Èˆ\™Ù]H—Ø›[šÈˆ™[H››Ü™Y™\œ™\ˆ‘^Ü™HÚ]Xˆ™\ÜÚ]ÜšY\È\œ›İÕ\šYÚXÛÛˆÏØOÔ™]™X[‚ˆÙ]‚ˆÜÙXİ[Û‚‚ˆÙXİ[ÛˆYHÛÛÚ]ˆÛ\ÜÓ˜[YOHœÙXİ[Û‹X›ØÚÈÙXİ[Û‹][Y‚ˆ]ˆÛ\ÜÓ˜[YOHœYÙKXÛÛZ[™\ˆ‚ˆ™]™X[ÙXİ[Û’XY[™È[X™\HŒˆ^YXœ›İÏH’ÕÈH•RSˆ]OH•ÛÛÈ\™H\ÙY[ˆ[™[Y[[ÈX]\ˆ[Ü™Kˆˆ\ØÜš\[ÛH•HXÚ›ÛÙÚY\ÈHÛÜšÈÚ]Ü›İ\YHHÚ[™Ùˆ›Ø›[H^H[YHÛÛ™KˆˆÏÔ™]™X[‚ˆ]ˆÛ\ÜÓ˜[YOHÛÛÚ]YÜšY‚ˆÜÚÚ[Ü›İ\Ë›X\
+function Portfolio() {
+  const reducedMotion = useReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
+  const heroHasExited = useHeroExitedViewport(heroRef);
+  const { scrollYProgress } = useScroll();
+  const { toast } = useToast();
+  const [theme, setTheme] = useState<Theme>("dark");
+  const [introOpen, setIntroOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("now");
+  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [submitting, setSubmitting] = useState(false);
+  const BACKEND = import.meta.env.VITE_BACKEND_URL?.replace(/\/$/, "");
 
-Ü›İ\[™^
-HOˆ
-ˆ™]™X[Ù^O^ÙÜ›İ\]_H[^O^Ú[™^
-ˆŒßO‚ˆ\XÛHÛ\ÜÓ˜[YOHÛÛÚ]XØ\™‚ˆ]ˆÛ\ÜÓ˜[YOHÛÛÚ]ZXY[™ÈÜ[ŒÚ[™^
-È_OÜÜ[ÏÙÜ›İ\]_OÚÏÙ]‚ˆÙÜ›İ\››İ_OÜ‚ˆ]ˆÛ\ÜÓ˜[YOHYË\›İÈÙÜ›İ\œÚÚ[Ë›X\
+  const finishIntro = () => {
+    if (typeof window !== "undefined") window.sessionStorage.setItem("portfolio-intro-seen", "true");
+    setIntroOpen(false);
+  };
 
-ÚÚ[
-HOˆÜ[ˆÙ^O^ÜÚÚ[OÜÚÚ[OÜÜ[Š_OÙ]‚ˆØ\XÛO‚ˆÔ™]™X[‚ˆ
-J_BˆÙ]‚ˆ™]™X[Û\ÜÓ˜[YOHœ›Ùš[\Ë\İš\‚ˆ]Ü[ˆÛ\ÜÓ˜[YOHœÙXİ[Û‹ZÚXÚÙ\ˆÜ[¸¡¥ÏÜÜ[HÏ”PÕPÑOÜÜ[ÏÛÛœÚ\İ[›Ø›[HÛÛš[™ËÚÏÛÛ\]]]™H›ÙÜ˜[[Z[™È›Ùš[\È[™˜XİXÙH\İÜKÜÙ]‚ˆ]ˆÛ\ÜÓ˜[YOHœ›Ùš[K[[šÜÈ‚ˆH™YHšÎ‹ËÛY]ÛÙK˜ÛÛKİKİ[Z[ÌLŒÈˆ\™Ù]H—Ø›[šÈˆ™[H››Ü™Y™\œ™\ˆ“Y]ÛÙH^\›˜[[šÈÚ^™O^ÌLßHÏØO‚ˆH™YHšÎ‹ËØ]ÛÙ\‹šœİ\Ù\œËİ[Z[]ˆˆ\™Ù]H—Ø›[šÈˆ™[H››Ü™Y™\œ™\ˆ]ÛÙ\ˆ^\›˜[[šÈÚ^™O^ÌLßHÏØO‚ˆH™YHšÎ‹ËØÛÙY›Ü˜Ù\Ë˜ÛÛKÜ›Ùš[KÕ[Z[ÔÙ[˜[—ÒÈˆ\™Ù]H—Ø›[šÈˆ™[H››Ü™Y™\œ™\ˆÛÙY›Ü˜Ù\È^\›˜[[šÈÚ^™O^ÌLßHÏØO‚ˆH™YHšÎ‹ËİİİË™ÙYZÜÙ›Ü™ÙYZÜË›Ü™ËÜ›Ùš[Kİ[Z[ŒÈˆ\™Ù]H—Ø›[šÈˆ™[H››Ü™Y™\œ™\ˆ‘ÙYZÜÙ›Ü‘ÙYZÜÈ^\›˜[[šÈÚ^™O^ÌLßHÏØO‚ˆH™YHšÎ‹ËİİİËšXÚÙ\œ˜[šË˜ÛÛKÜ›Ùš[Kİ[Z[Ù[˜[Èˆ\™Ù]H—Ø›[šÈˆ™[H››Ü™Y™\œ™\ˆ’XÚÙ\”˜[šÈ^\›˜[[šÈÚ^™O^ÌLßHÏØO‚ˆÙ]‚ˆÔ™]™X[‚ˆÙ]‚ˆÜÙXİ[Û‚‚ˆÙXİ[ÛˆYH˜\›ØXÚˆÛ\ÜÓ˜[YOHœÙXİ[Û‹X›ØÚÈ‚ˆ]ˆÛ\ÜÓ˜[YOHœYÙKXÛÛZ[™\ˆ‚ˆ™]™X[ÙXİ[Û’XY[™È[X™\HŒHˆ^YXœ›İÏH“VHS‘ÒS‘QT’S‘ÈÕˆˆ]OHHÛÛÙ[\[Y[][Ûˆİ\È™Y›Ü™HHÛÙKˆˆ\ØÜš\[ÛHH™]Èš[˜Ú\\È]İZYHHØ^HH\›ØXÚ[™˜[Z[X\ˆŞ\İ[\È[™›ÙXİ›Ø›[\ËˆˆÏÔ™]™X[‚ˆ]ˆÛ\ÜÓ˜[YOH˜\›ØXÚYÜšY‚ˆØ\›ØXÚ›X\
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    const initialTheme: Theme = savedTheme === "light" ? "light" : "dark";
+    setTheme(initialTheme);
+    document.documentElement.style.colorScheme = initialTheme;
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = initialTheme === "dark" ? "#101717" : "#f7f5f0";
 
-][K[™^
-HOˆ
-ˆ™]™X[Ù^O^Ú][Kš[™^H[^O^Ú[™^
-ˆŒO‚ˆ\XÛHÛ\ÜÓ˜[YOH˜\›ØXÚXØ\™‚ˆÜ[Ú][Kš[™^OÜÜ[ÏÚ][K]_OÚÏÚ][K˜ÛÜ_OÜ‚ˆØ\XÛO‚ˆÔ™]™X[‚ˆ
-J_BˆÙ]‚ˆ™]™X[Û\ÜÓ˜[YOH˜Ü™Y[X[Ë\›İÈ‚ˆ]ˆÛ\ÜÓ˜[YOH˜Ü™Y[X[YÜ›İ\‚ˆ]ˆÛ\ÜÓ˜[YOHœÙXİ[Û‹ZÚXÚÙ\ˆÜ[ŒÜÜ[HÏ”‘PÓÑÓ’USÓÙ]‚ˆÏÙ\YšXØ][ÛœÈ	ˆXÚY]™[Y[ËÚÏ‚ˆ]ˆÛ\ÜÓ˜[YOH˜Ü™Y[X[Z][H‚ˆ”™Y\È\ÜÛØÚX]H]™[Ü\Ø‚ˆÜ[”™Y\È0­È›Ù™\ÜÚ[Û˜[Ù\YšXØ][ÛÜÜ[‚ˆH™YHšÎ‹ËØÜ™Y[X[Ëœ™Y\Ëš[ËØÙ˜™XXY™™‹MYNÎXËYLNYMÙMŒXÍÌˆØXØË–R•[Ì’Ûˆ\™Ù]H—Ø›[šÈˆ™[H››Ü™Y™\œ™\ˆ•šY]È™\šYšYYÜ™Y[X[^\›˜[[šÈÚ^™O^ÌLŸHÏØO‚ˆÙ]‚ˆ]ˆÛ\ÜÓ˜[YOH˜Ü™Y[X[Z][H‚ˆ“Ü˜XÛHÛİY[™œ˜\İXİ\™HŒOØ‚ˆÜ[‘›İ[™][ÛœÈ\ÜÛØÚX]H0­ÈÜ˜XÛOÜÜ[‚ˆH™YHšÎ‹ËÙš]™K™ÛÛÙÛK˜ÛÛKÙš[KÙÌZZÖZŒ]’‘VRŒÑTÙ—ŞUXÜÓ]KİšY]Ïİ\ÜYš]™WÛ[šÈˆ\™Ù]H—Ø›[šÈˆ™[H››Ü™Y™\œ™\ˆ•šY]ÈÙ\YšXØ]H^\›˜[[šÈÚ^™O^ÌLŸHÏØO‚ˆÙ]‚ˆ]ˆÛ\ÜÓ˜[YOH˜Ü™Y[X[Z][H‚ˆ•ÜLY[ÜœÈ8 %ÔÔÛĞÈŒØ‚ˆÜ[”™XÛÙÛš\ÙY[[Û™ÈH›ÙÜ˜[[YIÜÈÜLY[ÜœÈ0­ÈY[Üˆ	ˆ[X˜\ÜØYÜÜÜ[‚ˆ]ˆÛ\ÜÓ˜[YOH˜Ü™Y[X[[[šÜÈ‚ˆH™YHšÎ‹ËÙÜÜÛØË™Ú\›ØÜš\›Ü™ËÜ›Ùš[KÙŒMÍ‹MXXÎKMLÌËXL™LÎÙØL™Hˆ\™Ù]H—Ø›[šÈˆ™[H››Ü™Y™\œ™\ˆ“Y[Üˆ›Ùš[H^\›˜[[šÈÚ^™O^ÌLŸHÏØO‚ˆH™YHšÎ‹ËÙÜÜÛØË™Ú\›ØÜš\›Ü™Ëİ™\šYKÑÔÔÓĞÌ‹SQS‹M‹RSˆˆ\™Ù]H—Ø›[šÈˆ™[H››Ü™Y™\œ™\ˆ•™\šYH™XÛÙÛš][Ûˆ^\›˜[[šÈÚ^™O^ÌLŸHÏØO‚ˆÙ]‚ˆÙ]‚ˆ]ˆÛ\ÜÓ˜[YOH˜Ü™Y[X[Z][HŒ\İXÙH8 %ÛÙ[™ÈÛÛ\]][ÛØÜ[•[š]™\œÚ]K[]™[0­ÈK
-È\XÚ\[ÏÜÜ[Ù]‚ˆ]ˆÛ\ÜÓ˜[YOH˜Ü™Y[X[Z][H“ÔĞÒHØ[\\ÈXYØÜ[“Ü[ˆÛİ\˜ÙHÛÛ›™Xİ[™XOÜÜ[Ù]‚ˆÙ]‚ˆ]ˆÛ\ÜÓ˜[YOH™YXØ][Û‹\[™[‚ˆÜ˜YX][ÛØ\Ú^™O^ÌŒŸHÏ‚ˆ]ˆÛ\ÜÓ˜[YOHœÙXİ[Û‹ZÚXÚÙ\ˆÜ[‘QPĞUSÓÜÜ[HÏÙ]‚ˆÏ‹•XÚ8 %[™›Ü›X][ÛˆXÚ›ÛÙŞOÚÏ‚ˆ”İˆ›ÜÙ\	ÜÈ[œİ]]HÙˆXÚ›ÛÙŞKÚ[›˜ZOÜ‚ˆ]ˆÛ\ÜÓ˜[YOH™YXØ][Û‹\İ]È]İ›Û™ÏKŒÏÜİ›Û™ÏÜ[ÑÔOÜÜ[Ù]]İ›Û™ÏŒŒ8 %Üİ›Û™ÏÜ[‘\˜][ÛÜÜ[Ù]Ù]‚ˆÙ]‚ˆÔ™]™X[‚ˆÙ]‚ˆÜÙXİ[Û‚‚ˆÙXİ[ÛˆYH˜ÛÛXİˆÛ\ÜÓ˜[YOH˜ÛÛXİ\ÙXİ[ÛˆÙXİ[Û‹X›ØÚÈ‚ˆ]ˆÛ\ÜÓ˜[YOHœYÙKXÛÛZ[™\ˆ‚ˆ™]™X[ÙXİ[Û’XY[™È[X™\HŒÈˆ^YXœ›İÏH“U	ÔÈÓÓ“‘PÕˆ]OH’]™HHÛÛÙ›Ø›[OÈ]	ÜÈ[Ëˆˆ\ØÜš\[ÛH“Ü[ˆÈÛÙØ\™H[™Ú[™Y\š[™ÈÜÜ[š]Y\Ë\ÙY[ÛÛX›Ü˜][ÛœË[™ÛÛ™\œØ][ÛœÈX›İ]Z[[™È\[™X›H›ÙXİËˆˆÏÔ™]™X[‚ˆ]ˆÛ\ÜÓ˜[YOH˜ÛÛXİ[^[İ]‚ˆ™]™X[Û\ÜÓ˜[YOH˜ÛÛXİY\™Xİ‚ˆ”™XXÚİ]\™XİHÜˆÙ[™H›İH\Ú[™ÈH›Ü›Kˆx &[H\HÈ\Øİ\ÜÈ[™Ú[™Y\š[™ÈÚ[[™Ù\Ë›Ú™XİYX\Ë[™ÜÜ[š]Y\ÈÈÛÛšX]KÜ‚ˆ]ˆÛ\ÜÓ˜[YOH˜ÛÛXİY[XZ[“Ü[ˆÈÛÛÙ[™Ú[™Y\š[™ÈÛÛ™\œØ][ÛœÈ\œ›İÕ\šYÚXÛÛˆÏÙ]‚ˆ]ˆÛ\ÜÓ˜[YOH˜ÛÛXİ\ÛØÚX[È‚ˆH™YHšÎ‹ËİİİË›[šÙY[‹˜ÛÛKÚ[‹İ[Z[Ù[˜[ŒŒÈˆ\™Ù]H—Ø›[šÈˆ™[H››Ü™Y™\œ™\ˆ[šÙY[ˆÚ^™O^ÌMŸHÏˆ[šÙY[ˆ^\›˜[[šÈÚ^™O^ÌLßHÏØO‚ˆH™YHšÎ‹ËÙÚ]X‹˜ÛÛKİ[Z[\Ù[˜[‹ZÈˆ\™Ù]H—Ø›[šÈˆ™[H››Ü™Y™\œ™\ˆÚ]XˆÚ^™O^ÌMŸHÏˆÚ]Xˆ^\›˜[[šÈÚ^™O^ÌLßHÏØO‚ˆÙ]‚ˆ]ˆÛ\ÜÓ˜[YOH˜ÛÛXİ[ØØ][ÛˆÛØ™LˆÚ^™O^ÌM_HÏˆÚ[›˜ZK[Z[˜YK[™XOÙ]‚ˆÔ™]™X[‚ˆ™]™X[Û\ÜÓ˜[YOH˜ÛÛXİY›Ü›K]Ü˜\ˆ[^O^ÌŒLŸO‚ˆ›Ü›HÛ\ÜÓ˜[YOH˜ÛÛXİY›Ü›HˆÛ”İX›Z]^Ú[™TİX›Z]O‚ˆX™[“˜[YO[œ]™\]Z\™Y˜[YOH›˜[YHˆ˜[YO^Ù›Ü›Q]K›˜[Y_HÛÚ[™ÙO^Ê]™[
-HOˆÙ]›Ü›Q]JÈ‹‹™›Ü›Q]K˜[YNˆ]™[\™Ù]˜[YHJ_HXÙZÛ\H–[İ\ˆ˜[YHˆ]]ĞÛÛ\]OH›˜[YHˆÏÛX™[‚ˆX™[‘[XZ[[œ]™\]Z\™Y\OH™[XZ[ˆ˜[YOH™[XZ[ˆ˜[YO^Ù›Ü›Q]K™[XZ[HÛÚ[™ÙO^Ê]™[
-HOˆÙ]›Ü›Q]JÈ‹‹™›Ü›Q]K[XZ[ˆ]™[\™Ù]˜[YHJ_HXÙZÛ\H[İP^[\K˜ÛÛHˆ]]ĞÛÛ\]OH™[XZ[ˆÏÛX™[‚ˆX™[”İXš™Xİ[œ]™\]Z\™Y˜[YOHœİXš™Xİˆ˜[YO^Ù›Ü›Q]KœİXš™XİHÛÚ[™ÙO^Ê]™[
-HOˆÙ]›Ü›Q]JÈ‹‹™›Ü›Q]KİXš™Xİˆ]™[\™Ù]˜[YHJ_HXÙZÛ\H•Ú]Ûİ[[İHZÙHÈ\Øİ\ÜÏÈˆÏÛX™[‚ˆX™[“Y\ÜØYÙO^\™XH™\]Z\™Y˜[YOH›Y\ÜØYÙHˆ›İÜÏ^ÍH˜[YO^Ù›Ü›Q]K›Y\ÜØYÙ_HÛÚ[™ÙO^Ê]™[
-HOˆÙ]›Ü›Q]JÈ‹‹™›Ü›Q]KY\ÜØYÙNˆ]™[\™Ù]˜[YHJ_HXÙZÛ\H•Üš]H[İ\ˆY\ÜØYÙK‹‹ˆˆÏÛX™[‚ˆ]ÛˆÛ\ÜÓ˜[YOHœš[X\K[[šÈİX›Z]X]Ûˆˆ\OHœİX›Z]ˆ\ØX›Y^ÜİX›Z][™ßOÜİX›Z][™ÈÈ”Ù[™[™Ë‹‹ˆˆˆ”Ù[™Y\ÜØYÙHŸH\œ›İÕ\šYÚXÛÛˆÏØ]Û‚ˆÙ›Ü›O‚ˆÔ™]™X[‚ˆÙ]‚ˆÙ]‚ˆÜÙXİ[Û‚ˆÛXZ[‚‚ˆ›Ûİ\ˆÛ\ÜÓ˜[YOHœÚ]KY›Ûİ\ˆ‚ˆ]ˆÛ\ÜÓ˜[YOHœYÙKXÛÛZ[™\ˆ›Ûİ\‹Z[›™\ˆ‚ˆHÛ\ÜÓ˜[YOHÛÜ™X\šÈˆ™YHˆİÜ•ÏÜ[‹ÜÜ[ØO‚ˆ‘\ÚYÛ™YÚ]Ø\™KˆZ[Ú]İ\š[ÜÚ]KÜ‚ˆÜ[°ªHÛ™]È]J
-K™Ù][YX\Š
-_H[Z[Ù[˜[ˆÏÜÜ[‚ˆH™YHˆİÜˆÛ\ÜÓ˜[YOH˜˜XÚË]Ü˜XÚÈÈÜ\œ›İÕ\Ú^™O^ÌMHÏØO‚ˆÙ]‚ˆÙ›Ûİ\‚‚ˆ[š[X]T™\Ù[˜ÙO‚ˆÚ\›Ò\Ñ^]YÈ
-ˆ[İ[Û‹˜]Û‚ˆÛ\ÜÓ˜[YOH™›Ø][™Ë]Ü‚ˆ\OH˜]Ûˆ‚ˆ\šXK[X™[H˜XÚÈÈÜ‚ˆ]OH”ØÜ›Û›ÙÜ™\ÜÈ8 %ÛXÚÈÈ™]\›ˆÈÜ‚ˆ[š]X[^Ü™YXÙY[İ[ÛˆÈ˜[ÙHˆÈÜXÚ]NˆØØ[NˆKNˆ_Bˆ[š[X]O^ŞÈÜXÚ]NˆKØØ[NˆKNˆ_Bˆ^]^Ü™YXÙY[İ[ÛˆÈÈÜXÚ]NˆHˆÈÜXÚ]NˆØØ[NˆKNˆ_Bˆ˜[œÚ][Û^ŞÈ\˜][Ûˆ™YXÙY[İ[ÛˆÈˆŒ‹X\ÙNˆ™X\ÙSİ]ˆ_BˆÛÛXÚÏ^Ê
-HOˆÚ[™İËœØÜ›ÛÊÈÜˆ™Z]š[Üˆ™YXÙY[İ[ÛˆÈ˜]]ÈˆˆœÛ[ÛİˆJ_Bˆ‚ˆİ™ÈÛ\ÜÓ˜[YOHÜ\›ÙÜ™\ÜË\š[™ÈˆšY]Ğ›ŞHŒˆ\šXKZY[HYH‚ˆÚ\˜ÛHÛ\ÜÓ˜[YOHÜ\›ÙÜ™\ÜË]˜XÚÈˆŞHŒˆŞOHŒˆHŒŒHˆÏ‚ˆ[İ[Û‹˜Ú\˜ÛHÛ\ÜÓ˜[YOHÜ\›ÙÜ™\ÜË]˜[YHˆŞHŒˆŞOHŒˆHŒŒHˆİ[O^ŞÈ][™İˆØÜ›ÛT›ÙÜ™\ÜÈ_HÏ‚ˆÜİ™Ï‚ˆ\œ›İÕ\Ú^™O^ÌMßHÏ‚ˆÛ[İ[Û‹˜]Û‚ˆ
-Hˆ[BˆĞ[š[X]T™\Ù[˜ÙO‚ˆÙ]‚ˆ
-NÂŸB‚™[˜İ[Ûˆ\œ›İÕ\šYÚXÛÛŠ
-HÂˆ™]\›ˆ\œ›İÕ\Ú^™O^ÌMHÛ\ÜÓ˜[YOH˜\œ›İË]\\šYÚˆÏÂŸB‚™^ÜY˜][Ü›Û[ÎÂ
+    const shouldShowIntro =
+      !window.sessionStorage.getItem("portfolio-intro-seen") &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (shouldShowIntro) setIntroOpen(true);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.style.colorScheme = theme;
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = theme === "dark" ? "#101717" : "#f7f5f0";
+  }, [theme]);
+
+  useEffect(() => {
+    if (!introOpen) return;
+    const timeout = window.setTimeout(() => { window.sessionStorage.setItem("portfolio-intro-seen", "true"); setIntroOpen(false); }, 2600);
+    return () => window.clearTimeout(timeout);
+  }, [introOpen]);
+
+  useEffect(() => {
+    const nodes = navigation.map((item) => document.getElementById(item.id)).filter(Boolean) as HTMLElement[];
+    const observers = nodes.map((node) => {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) setActiveSection(node.id);
+      }, { rootMargin: "-36% 0px -54% 0px", threshold: 0 });
+      observer.observe(node);
+      return observer;
+    });
+    return () => {
+      observers.forEach((observer) => observer.disconnect());
+    };
+  }, []);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!BACKEND) {
+      toast({ title: "Contact form unavailable", description: "Please use the email or LinkedIn links instead.", variant: "destructive" });
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const response = await fetch(BACKEND + "/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData)
+      });
+      if (!response.ok) {
+        let message = "Request failed with status " + response.status;
+        try {
+          const data: unknown = await response.json();
+          if (typeof data === "object" && data !== null && "message" in data && typeof data.message === "string") message = data.message;
+        } catch {
+          // Keep the HTTP status message when the response is not JSON.
+        }
+        throw new Error(message);
+      }
+      setFormData({ name: "", email: "", subject: "", message: "" });
+      toast({ title: "Message sent", description: "Your message has been sent successfully." });
+    } catch (error) {
+      toast({
+        title: "Message not sent",
+        description: error instanceof Error ? error.message : "Please email directly instead.",
+        variant: "destructive"
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="portfolio-shell" data-theme={theme}>
+      <motion.div className="reading-progress" style={{ scaleX: scrollYProgress }} />
+      <AnimatePresence>
+        {introOpen ? (
+          <motion.div
+            className="boot-screen"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.55 } }}
+            aria-label="Portfolio introduction"
+          >
+            <div className="boot-window">
+              <div className="boot-topline"><span /><span /><span /><small>tamil@portfolio:~</small></div>
+              <div className="boot-content">
+                <div className="boot-mark"><Terminal size={18} /> SYSTEM / 001</div>
+                <h2>Building useful things.<br /><em>One system at a time.</em></h2>
+                <p><Check size={14} /> frontend systems ready</p>
+                <p><Check size={14} /> backend services online</p>
+                <p><Check size={14} /> product thinking loaded</p>
+                <div className="boot-bottom"><span>INITIALISING PORTFOLIO</span><span className="boot-cursor" /></div>
+                <button className="text-button" onClick={finishIntro}>Skip intro <ArrowRight size={14} /></button>
+              </div>
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+
+      <header className="site-header">
+        <div className="header-inner">
+          <a className="wordmark" href="#top" aria-label="Tamil Selvan home">TS<span>.</span></a>
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {navigation.map((item) => (
+              <a key={item.id} className={activeSection === item.id ? "active" : ""} href={"#" + item.id}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <div className="header-actions">
+            <button className="theme-toggle" type="button" onClick={() => {
+              const nextTheme: Theme = theme === "dark" ? "light" : "dark";
+              window.localStorage.setItem("portfolio-theme", nextTheme);
+              setTheme(nextTheme);
+            }} aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"} title="Switch color theme">
+              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
+            <a className="header-contact" href="#contact">Let's talk <ArrowUpRightIcon /></a>
+            <button className="menu-toggle" type="button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label={mobileMenuOpen ? "Close menu" : "Open menu"} aria-expanded={mobileMenuOpen}>
+              {mobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
+            </button>
+          </div>
+        </div>
+        <AnimatePresence>
+          {mobileMenuOpen ? (
+            <motion.nav className="mobile-nav" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} aria-label="Mobile navigation">
+              {navigation.map((item) => (
+                <a key={item.id} href={"#" + item.id} onClick={() => setMobileMenuOpen(false)}>{item.label}<ChevronRight size={15} /></a>
+              ))}
+            </motion.nav>
+          ) : null}
+        </AnimatePresence>
+      </header>
+
+      <main id="top">
+        <section ref={heroRef} className="hero-section">
+          <div className="hero-gridline" />
+          <div className="page-container hero-layout">
+            <div className="hero-copy">
+              <Reveal>
+                <div className="availability"><span className="status-dot" /> OPEN TO SOFTWARE ENGINEERING OPPORTUNITIES</div>
+              </Reveal>
+              <Reveal delay={0.08}>
+                <p className="hero-pretitle">SOFTWARE ENGINEER Â· FULL-STACK DEVELOPMENT</p>
+                <h1>Hi, I'm<br /><span>Tamil Selvan.</span></h1>
+                <p className="hero-lede">I build dependable software for <span>real workflows.</span></p>
+                <p className="hero-description">I enjoy working across product interfaces, backend services, data systems, and the engineering decisions that connect them.</p>
+              </Reveal>
+              <Reveal delay={0.16}>
+                <div className="hero-links">
+                  <a className="primary-link" href="#work">Explore selected work <ArrowDownRight size={17} /></a>
+                  <a className="secondary-link" href="#contact">Get in touch <ArrowUpRightIcon /></a>
+                  <a
+                    className="secondary-link"
+                    href="https://drive.google.com/uc?export=download&id=1sGXtHb8jXvJ05WihHjgy4EZMPHNErusC"
+                    download="TamilSelvan_Resume.pdf"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      window.location.assign("https://drive.google.com/uc?export=download&id=1sGXtHb8jXvJ05WihHjgy4EZMPHNErusC");
+                    }}
+                  >
+                    Download rÃ©sumÃ© <ArrowDownRight size={14} />
+                  </a>
+                </div>
+              </Reveal>
+              <Reveal delay={0.22}>
+                <div className="hero-facts">
+                  <div><strong>9.03</strong><span>CGPA / B.Tech IT</span></div>
+                  <div><strong>2,000+</strong><span>Problems solved</span></div>
+                  <div><strong>{String(projects.length).padStart(2, "0")}</strong><span>Selected projects</span></div>
+                </div>
+              </Reveal>
+            </div>
+            <Reveal className="hero-visual" delay={0.18}>
+              <div className="portrait-stage">
+                <div className="portrait-orbit" aria-hidden="true" />
+                <span className="portrait-accent-dot" aria-hidden="true" />
+                <motion.div className="portrait-frame" whileHover={reducedMotion ? undefined : { y: -5, scale: 1.015 }} transition={{ type: "spring", stiffness: 180, damping: 20 }}>
+                  <img src="/profile.webp" alt="Tamil Selvan K, software engineer in Chennai, India" width="640" height="640" decoding="async" />
+                </motion.div>
+                <div className="portrait-meta portrait-meta-top"><span>PROFILE / 01</span><span>CHENNAI, INDIA</span></div>
+                <div className="portrait-meta portrait-meta-bottom"><span className="portrait-meta-dot" /><span>FULL-STACK Â· SYSTEMS</span></div>
+              </div>
+              <div className="visual-note"><span className="note-line" /> PRODUCT ENGINEERING Â· BACKEND SYSTEMS</div>
+            </Reveal>
+          </div>
+          <div className="hero-bottom page-container"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /><span>01 â€” 08</span></div>
+        </section>
+
+        <section id="now" className="now-section section-block">
+          <div className="page-container now-layout">
+            <Reveal><div className="section-kicker"><span>00</span><i />NOW / CURRENT FOCUS</div></Reveal>
+            <Reveal className="now-main" delay={0.08}>
+              <h2>Learning deeply.<br /><em>Building deliberately.</em></h2>
+              <p>Currently focused on backend engineering, system design, and building products where reliability and a thoughtful user experience matter equally.</p>
+            </Reveal>
+            <Reveal className="now-side" delay={0.15}>
+              <div className="now-item"><span>01</span><div><b>Backend & systems</b><p>APIs, data modelling, caching, queues, and concurrency.</p></div></div>
+              <div className="now-item"><span>02</span><div><b>Product engineering</b><p>Taking features from a clear problem through implementation and verification.</p></div></div>
+              <div className="now-item"><span>03</span><div><b>Problem solving</b><p>Practising algorithms and strengthening engineering fundamentals.</p></div></div>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="about" className="section-block">
+          <div className="page-container">
+            <Reveal><SectionHeading number="01" eyebrow="A LITTLE ABOUT ME" title="Engineering with context." description="A little about what I value, how I learn, and the work I enjoy taking on." /></Reveal>
+            <div className="about-layout">
+              <Reveal className="about-story">
+                <p className="about-lead">I'm an Information Technology undergraduate who enjoys understanding how software behaves beyond the screen.</p>
+                <p>My work spans full-stack product development and backend-focused projects. I care about readable code, clear boundaries, data consistency, performance, and designing for the failure casesâ€”not only the happy path.</p>
+                <p>Building and contributing to real repositories has taught me to navigate existing systems, understand trade-offs, and verify changes carefully. I am most interested in engineering work where product decisions and system behaviour meet.</p>
+                <a className="inline-link" href="https://www.linkedin.com/in/tamilselvan2007" target="_blank" rel="noreferrer">More about my journey on LinkedIn <ArrowUpRightIcon /></a>
+              </Reveal>
+              <Reveal className="about-aside" delay={0.1}>
+                <div className="aside-label">A FEW DETAILS</div>
+                <div className="detail-row"><span>Currently</span><b>B.Tech Information Technology</b></div>
+                <div className="detail-row"><span>Based in</span><b>Chennai, India</b></div>
+                <div className="detail-row"><span>Interested in</span><b>Backend Â· Systems Â· Product</b></div>
+                <div className="aside-quote">â€œMake it work. Understand why. Make it dependable.â€</div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" className="section-block section-tinted">
+          <div className="page-container">
+            <Reveal><SectionHeading number="02" eyebrow="WHERE I'VE WORKED" title="Experience." description="Contributing to products, improving workflows, and learning through delivery." /></Reveal>
+            <div className="experience-list">
+              {experiences.map((item, index) => (
+                <Reveal key={item.company} delay={index * 0.08}>
+                  <article className="experience-card">
+                    <div className="experience-rail" aria-hidden="true"><span className="experience-index">0{index + 1}</span><span className="experience-node" /><span className="experience-date">{item.period}</span></div>
+                    <div className="experience-panel">
+                      <div className="experience-header"><div><p className="company-name">{item.company}</p><h3>{item.role}</h3></div><span className="role-kind">{item.kind}</span></div>
+                      <p className="experience-summary">{item.description}</p>
+                      <ul className="experience-points">
+                        {item.points.map((point, pointIndex) => (
+                          <li key={point}>
+                            {point}
+                            {item.company === "SODAK Technology" && pointIndex === 0 ? (
+                              <> <a href="https://sodakedutech.in/" target="_blank" rel="noreferrer" aria-label="Visit the education and training management platform I built at SODAK Technology">sodakedutech.in <ExternalLink size={11} /></a></>
+                            ) : null}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="tag-row experience-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="work" className="section-block">
+          <div className="page-container">
+            <Reveal><SectionHeading number="03" eyebrow="SELECTED WORK" title="Work with a purpose." description="A selection of systems and products I've designed, developed, or contributed to. Each one taught me something about building software that holds up." /></Reveal>
+            <div className="project-list">
+              {projects.map((project, index) => (
+                <Reveal key={project.number} delay={index * 0.055}>
+                  <article className="project-card">
+                    <div className="project-image-wrap">
+                      <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" sizes="(max-width: 760px) 100vw, 50vw" />
+                      <span className="project-number">{project.number} / 04</span>
+                    </div>
+                    <div className="project-content">
+                      <div className="project-overline">{project.category}</div>
+                      <h3>{project.name}</h3>
+                      <p className="project-summary">{project.summary}</p>
+                      <ul className="project-details">{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+                      <div className="tag-row project-tags">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                      <div className="project-actions">
+                        {project.live ? <a href={project.live} target="_blank" rel="noreferrer">Live project <ExternalLink size={14} /></a> : null}
+                        <a href={project.repo} target="_blank" rel="noreferrer">Source code <Github size={14} /></a>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal className="more-work"><span>MORE EXPERIMENTS & CONTRIBUTIONS</span><a href="https://github.com/tamil-selvan-k?tab=repositories" target="_blank" rel="noreferrer">Explore GitHub repositories <ArrowUpRightIcon /></a></Reveal>
+          </div>
+        </section>
+
+        <section id="toolkit" className="section-block section-tinted">
+          <div className="page-container">
+            <Reveal><SectionHeading number="04" eyebrow="HOW I BUILD" title="Tools are useful. Fundamentals matter more." description="The technologies I work with, grouped by the kind of problem they help me solve." /></Reveal>
+            <div className="toolkit-grid">
+              {skillGroups.map((group, index) => (
+                <Reveal key={group.title} delay={index * 0.07}>
+                  <article className="toolkit-card">
+                    <div className="toolkit-heading"><span>0{index + 1}</span><h3>{group.title}</h3></div>
+                    <p>{group.note}</p>
+                    <div className="tag-row">{group.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal className="profiles-strip">
+              <div><span className="section-kicker"><span>â†—</span><i />PRACTICE</span><h3>Consistent problem solving.</h3><p>Competitive programming profiles and practice history.</p></div>
+              <div className="profile-links">
+                <a href="https://leetcode.com/u/tamil_123" target="_blank" rel="noreferrer">LeetCode <ExternalLink size={13} /></a>
+                <a href="https://atcoder.jp/users/tamildev" target="_blank" rel="noreferrer">AtCoder <ExternalLink size={13} /></a>
+                <a href="https://codeforces.com/profile/Tamil_Selvan_K" target="_blank" rel="noreferrer">Codeforces <ExternalLink size={13} /></a>
+                <a href="https://www.geeksforgeeks.org/profile/tamil2007" target="_blank" rel="noreferrer">GeeksforGeeks <ExternalLink size={13} /></a>
+                <a href="https://www.hackerrank.com/profile/tamilselvan7" target="_blank" rel="noreferrer">HackerRank <ExternalLink size={13} /></a>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="approach" className="section-block">
+          <div className="page-container">
+            <Reveal><SectionHeading number="05" eyebrow="MY ENGINEERING POV" title="A good implementation starts before the code." description="A few principles that guide the way I approach unfamiliar systems and product problems." /></Reveal>
+            <div className="approach-grid">
+              {approach.map((item, index) => (
+                <Reveal key={item.index} delay={index * 0.08}>
+                  <article className="approach-card">
+                    <span>{item.index}</span><h3>{item.title}</h3><p>{item.copy}</p>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal className="credentials-row">
+              <div className="credential-group">
+                <div className="section-kicker"><span>06</span><i />RECOGNITION</div>
+                <h3>Certifications & achievements.</h3>
+                <div className="credential-item">
+                  <b>Redis Associate Developer</b>
+                  <span>Redis Â· Professional certification</span>
+                  <a href="https://credentials.redis.io/cfbeb5b8-fd2f-4ed4-839c-e19e7e61c4c2#acc.YJUo0jKl" target="_blank" rel="noreferrer">View verified credential <ExternalLink size={12} /></a>
+                </div>
+                <div className="credential-item">
+                  <b>Oracle Cloud Infrastructure 2025</b>
+                  <span>Foundations Associate Â· Oracle</span>
+                  <a href="https://drive.google.com/file/d/1hUkYj1vBJDdp-ZuJ3ESf_zteUcsLhEt9/view?usp=drive_link" target="_blank" rel="noreferrer">View certificate <ExternalLink size={12} /></a>
+                </div>
+                <div className="credential-item">
+                  <b>Top 50 Mentors â€” GSSoC 2026</b>
+                  <span>Recognised among the programme's Top 50 mentors Â· Mentor & Ambassador</span>
+                  <div className="credential-links">
+                    <a href="https://gssoc.girlscript.org/profile/f2576802-5ac9-4e33-a0fd-384647dcb92e" target="_blank" rel="noreferrer">Mentor profile <ExternalLink size={12} /></a>
+                    <a href="https://gssoc.girlscript.org/verify/GSSOC26-MEN-46-ILLF" target="_blank" rel="noreferrer">Verify recognition <ExternalLink size={12} /></a>
+                  </div>
+                </div>
+                <div className="credential-item"><b>1st Place â€” Coding Competition</b><span>University-level Â· 1,000+ participants</span></div>
+                <div className="credential-item"><b>OSCI Campus Lead</b><span>Open Source Connect India</span></div>
+              </div>
+              <div className="education-panel">
+                <GraduationCap size={22} />
+                <div className="section-kicker"><span>EDUCATION</span><i /></div>
+                <h3>B.Tech â€” Information Technology</h3>
+                <p>St. Joseph's Institute of Technology, Chennai</p>
+                <div className="education-stats"><div><strong>9.03</strong><span>CGPA</span></div><div><strong>2024â€”28</strong><span>Duration</span></div></div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="contact" className="contact-section section-block">
+          <div className="page-container">
+            <Reveal><SectionHeading number="07" eyebrow="LET'S CONNECT" title="Have a good problem? Let's talk." description="Open to software engineering opportunities, useful collaborations, and conversations about building dependable products." /></Reveal>
+            <div className="contact-layout">
+              <Reveal className="contact-direct">
+                <p>Reach out directly or send a note using the form. Iâ€™m happy to discuss engineering challenges, project ideas, and opportunities to contribute.</p>
+                <div className="contact-email">Open to good engineering conversations <ArrowUpRightIcon /></div>
+                <div className="contact-socials">
+                  <a href="https://www.linkedin.com/in/tamilselvan2007" target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ExternalLink size={13} /></a>
+                  <a href="https://github.com/tamil-selvan-k" target="_blank" rel="noreferrer"><Github size={16} /> GitHub <ExternalLink size={13} /></a>
+                </div>
+                <div className="contact-location"><Globe2 size={15} /> Chennai, Tamil Nadu, India</div>
+              </Reveal>
+              <Reveal className="contact-form-wrap" delay={0.12}>
+                <form className="contact-form" onSubmit={handleSubmit}>
+                  <label>Name<input required name="name" value={formData.name} onChange={(event) => setFormData({ ...formData, name: event.target.value })} placeholder="Your name" autoComplete="name" /></label>
+                  <label>Email<input required type="email" name="email" value={formData.email} onChange={(event) => setFormData({ ...formData, email: event.target.value })} placeholder="you@example.com" autoComplete="email" /></label>
+                  <label>Subject<input required name="subject" value={formData.subject} onChange={(event) => setFormData({ ...formData, subject: event.target.value })} placeholder="What would you like to discuss?" /></label>
+                  <label>Message<textarea required name="message" rows={4} value={formData.message} onChange={(event) => setFormData({ ...formData, message: event.target.value })} placeholder="Write your message..." /></label>
+                  <button className="primary-link submit-button" type="submit" disabled={submitting}>{submitting ? "Sending..." : "Send message"} <ArrowUpRightIcon /></button>
+                </form>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="page-container footer-inner">
+          <a className="wordmark" href="#top">TS<span>.</span></a>
+          <p>Designed with care. Built with curiosity.</p>
+          <span>Â© {new Date().getFullYear()} Tamil Selvan K</span>
+          <a href="#top" className="back-top">Back to top <ArrowUp size={14} /></a>
+        </div>
+      </footer>
+
+      <AnimatePresence>
+        {heroHasExited ? (
+          <motion.button
+            className="floating-top"
+            type="button"
+            aria-label="Back to top"
+            title="Scroll progress â€” click to return to top"
+            initial={reducedMotion ? false : { opacity: 0, scale: 0.85, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 8 }}
+            transition={{ duration: reducedMotion ? 0 : 0.2, ease: "easeOut" }}
+            onClick={() => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" })}
+          >
+            <svg className="top-progress-ring" viewBox="0 0 48 48" aria-hidden="true">
+              <circle className="top-progress-track" cx="24" cy="24" r="21" />
+              <motion.circle className="top-progress-value" cx="24" cy="24" r="21" style={{ pathLength: scrollYProgress }} />
+            </svg>
+            <ArrowUp size={17} />
+          </motion.button>
+        ) : null}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function ArrowUpRightIcon() {
+  return <ArrowUp size={14} className="arrow-up-right" />;
+}
+
+export default Portfolio;
