@@ -563,3 +563,14 @@
   72%, 100% { transform: scale(1.72); opacity: 0; }
 }
 
+/* Keep links inside experience highlights legible and consistent with the theme. */
+.experience-points a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 3px;
+}
+.experience-points a:hover {
+  text-decoration-color: var(--accent);
+}
