@@ -171,7 +171,7 @@ function Portfolio() {
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window === "undefined") return "dark";
     const saved = window.localStorage.getItem("portfolio-theme");
-    return saved === "light" ? "light" : "dark";
+    return saved === "dark" ? "dark" : "light";
   });
   const [introOpen, setIntroOpen] = useState(() => {
     if (typeof window === "undefined") return false;
