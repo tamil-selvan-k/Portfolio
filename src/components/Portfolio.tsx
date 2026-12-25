@@ -19,7 +19,21 @@ const navigation = [
   { label: "Contact", id: "contact" },
 ];
 
-const projects = [
+type Project = {
+  number: string;
+  name: string;
+  category: string;
+  summary: string;
+  details: string[];
+  stack: string[];
+  image: string;
+  imageAlt: string;
+  repo: string;
+  live?: string;
+  featured?: boolean;
+};
+
+const projects: Project[] = [
   {
     number: "01",
     name: "Placement Readiness Platform",
