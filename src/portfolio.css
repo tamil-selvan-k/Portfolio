@@ -483,7 +483,7 @@
   border-radius: 50%;
   pointer-events: none;
   transform: rotate(-12deg) scaleX(.94);
-  animation: portrait-orbit-spin 14s linear infinite;
+  animation: portrait-orbit-spin 30s linear infinite;
 }
 .portrait-accent-dot::after {
   content: "";
