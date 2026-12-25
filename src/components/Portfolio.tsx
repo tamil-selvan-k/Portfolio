@@ -45,7 +45,7 @@ const projects: Project[] = [
     ],
     stack: ["React", "Node.js", "PostgreSQL", "Redis", "Groq"],
     image: "/screenshots/placement-readiness-platform.png",
-    imageAlt: "Placement Readiness Platform interface",
+    imageAlt: "AI placement readiness platform showing its interview and assessment interface",
     repo: "https://github.com/tamil-selvan-k/communication-readiness-platform"
   },
   {
@@ -60,7 +60,7 @@ const projects: Project[] = [
     ],
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL", "Redis", "BullMQ"],
     image: "/screenshots/docgen.png",
-    imageAlt: "DocGen application dashboard",
+    imageAlt: "DocGen dashboard for GitHub-driven code documentation automation",
     repo: "https://github.com/tamil-selvan-k/DocGen",
     live: "https://docgen-6.vercel.app/"
   },
@@ -76,7 +76,7 @@ const projects: Project[] = [
     ],
     stack: ["TypeScript", "Node.js", "Express", "Redis", "Prisma", "React"],
     image: "/screenshots/api-rate-limiter.png",
-    imageAlt: "GateZentry API gateway dashboard",
+    imageAlt: "GateZentry API gateway dashboard for rate limiting and access control",
     repo: "https://github.com/tamil-selvan-k/API-Gateway-Rate-Limiter",
     live: "https://gatezentry.vercel.app/"
   },
@@ -91,7 +91,7 @@ const projects: Project[] = [
     ],
     stack: ["JavaScript", "Python", "Flask"],
     image: "/screenshots/tekh-bot.png",
-    imageAlt: "Tekh-bot learning assistant interface",
+    imageAlt: "Tekh-bot technical learning assistant with retrieval and search",
     repo: "https://github.com/tamil-selvan-k/Tekh-bot",
     live: "https://tamil-selvan-k.github.io/Tekh-bot/client"
   }
@@ -107,14 +107,14 @@ const skillGroups = [
 const experiences = [
   {
     company: "SODAK Technology",
-    role: "Software Development Engineer",
+    role: "Software Development Engineer Intern",
     period: "Aug 2026 — Present",
-    kind: "Current role",
-    description: "Developing a production education and training platform from the ground up, with ownership spanning data modelling, application delivery, and deployment.",
+    kind: "Internship",
+    description: "Owned and shipped SODAK's education and training management platform, now serving thousands of users daily. Also contributing to the company's AI-powered placement-readiness platform.",
     points: [
-      "Designed PostgreSQL data structures and delivered full-stack workflows using Next.js.",
-      "Worked across the development lifecycle, from feature planning and implementation to production deployment.",
-      "Collaborated within an Agile workflow and owned features through delivery."
+      "Owned end-to-end delivery of the education and training management site, taking core workflows from implementation through production release.",
+      "Built and shipped PostgreSQL-backed application workflows with Next.js for day-to-day use by thousands of people.",
+      "Contributing to the AI placement-readiness platform, shaping the end-to-end interview flow and assessment experience."
     ],
     tags: ["Next.js", "PostgreSQL", "AWS Amplify", "CI/CD", "Agile"]
   },
@@ -168,16 +168,8 @@ function Portfolio() {
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const { toast } = useToast();
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "dark";
-    const saved = window.localStorage.getItem("portfolio-theme");
-    return saved === "dark" ? "dark" : "light";
-  });
-  const [introOpen, setIntroOpen] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return !window.sessionStorage.getItem("portfolio-intro-seen") &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  });
+  const [theme, setTheme] = useState<Theme>("dark");
+  const [introOpen, setIntroOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("now");
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
@@ -190,8 +182,23 @@ function Portfolio() {
   };
 
   useEffect(() => {
+    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    const initialTheme: Theme = savedTheme === "light" ? "light" : "dark";
+    setTheme(initialTheme);
+    document.documentElement.style.colorScheme = initialTheme;
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = initialTheme === "dark" ? "#101717" : "#f7f5f0";
+
+    const shouldShowIntro =
+      !window.sessionStorage.getItem("portfolio-intro-seen") &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (shouldShowIntro) setIntroOpen(true);
+  }, []);
+
+  useEffect(() => {
     document.documentElement.style.colorScheme = theme;
-    window.localStorage.setItem("portfolio-theme", theme);
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = theme === "dark" ? "#101717" : "#f7f5f0";
   }, [theme]);
 
   useEffect(() => {
@@ -288,7 +295,11 @@ function Portfolio() {
             ))}
           </nav>
           <div className="header-actions">
-            <button className="theme-toggle" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"} title="Switch color theme">
+            <button className="theme-toggle" type="button" onClick={() => {
+              const nextTheme: Theme = theme === "dark" ? "light" : "dark";
+              window.localStorage.setItem("portfolio-theme", nextTheme);
+              setTheme(nextTheme);
+            }} aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"} title="Switch color theme">
               {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
             <a className="header-contact" href="#contact">Let's talk <ArrowUpRightIcon /></a>
@@ -428,7 +439,7 @@ function Portfolio() {
                 <Reveal key={project.number} delay={index * 0.055}>
                   <article className="project-card">
                     <div className="project-image-wrap">
-                      <img src={project.image} alt={project.imageAlt} loading="lazy" />
+                      <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" sizes="(max-width: 760px) 100vw, 50vw" />
                       <span className="project-number">{project.number} / 04</span>
                     </div>
                     <div className="project-content">
