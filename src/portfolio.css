@@ -179,6 +179,9 @@
 .credential-item { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 5px; }
 .credential-item b { font-size: 12px; }
 .credential-item span { color: var(--muted); font-size: 10px; }
+.credential-item a, .credential-links a { display: inline-flex; align-items: center; gap: 5px; width: fit-content; color: var(--muted); font-size: 10px; font-weight: 700; transition: color .2s ease; }
+.credential-item a:hover, .credential-links a:hover { color: var(--accent); }
+.credential-links { display: flex; flex-wrap: wrap; gap: 16px; }
 .education-panel { align-self: start; background: var(--surface); border: 1px solid var(--line); padding: 27px; }
 .education-panel > svg { color: var(--accent); margin-bottom: 25px; }
 .education-panel .section-kicker { font-size: 9px; }
