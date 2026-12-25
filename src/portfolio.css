@@ -479,13 +479,32 @@
 .portrait-accent-dot {
   position: absolute;
   z-index: 3;
-  top: 47%;
-  left: 5%;
+  inset: 2%;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: rotate(-12deg) scaleX(.94);
+  animation: portrait-orbit-spin 14s linear infinite;
+}
+.portrait-accent-dot::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
   width: 12px;
   height: 12px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 13%, transparent);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--accent) 13%, transparent),
+    0 0 18px color-mix(in srgb, var(--accent) 38%, transparent);
+  transform: translateX(-50%);
+}
+@keyframes portrait-orbit-spin {
+  from { transform: rotate(-12deg) scaleX(.94); }
+  to { transform: rotate(348deg) scaleX(.94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-accent-dot { animation: none; }
 }
 .visual-note {
   justify-content: center;
