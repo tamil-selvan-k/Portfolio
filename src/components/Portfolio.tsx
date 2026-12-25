@@ -427,7 +427,7 @@ function Portfolio() {
                           <li key={point}>
                             {point}
                             {item.company === "SODAK Technology" && pointIndex === 0 ? (
-                              <> <a href="https://sodakedutech.in/" target="_blank" rel="noreferrer" aria-label="Visit the education and training management platform I built at SODAK Technology">View shipped platform <ExternalLink size={11} /></a></>
+                              <> <a href="https://sodakedutech.in/" target="_blank" rel="noreferrer" aria-label="Visit the education and training management platform I built at SODAK Technology">sodakedutech.in <ExternalLink size={11} /></a></>
                             ) : null}
                           </li>
                         ))}
