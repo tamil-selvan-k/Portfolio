@@ -377,7 +377,7 @@ function Portfolio() {
                     {portraitStatus !== "loaded" && (
                       <div className="portrait-loader" role="status">
                         <div className="portrait-terminal">
-                          <span>$imv tamil-dev.webp</span>
+                          <span className="portrait-command">$ imv tamil-dev.webp</span>
                           <span className="portrait-terminal-progress">
                             {portraitStatus === "loading" ? (
                               <span className="portrait-loader-square" aria-label="Loading portrait" />
