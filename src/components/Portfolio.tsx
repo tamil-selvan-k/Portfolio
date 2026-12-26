@@ -171,6 +171,12 @@ function Portfolio() {
   const heroHasExited = useHeroExitedViewport(heroRef);
   const { scrollYProgress } = useScroll();
   const { toast } = useToast();
+  const [portraitStatus, setPortraitStatus] = useState<"loading" | "loaded" | "error">("loading");
+  const portraitRef = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const image = portraitRef.current;
+    if (image?.complete) setPortraitStatus(image.naturalWidth > 0 ? "loaded" : "error");
+  }, []);
   const [theme, setTheme] = useState<Theme>("dark");
   const [introOpen, setIntroOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -367,7 +373,17 @@ function Portfolio() {
                 <div className="portrait-orbit" aria-hidden="true" />
                 <span className="portrait-accent-dot" aria-hidden="true" />
                 <motion.div className="portrait-frame" whileHover={reducedMotion ? undefined : { y: -5, scale: 1.015 }} transition={{ type: "spring", stiffness: 180, damping: 20 }}>
-                  <img src="/tamil_img.webp" alt="Tamil Selvan K, software engineer in Chennai, India" width="640" height="640" decoding="async" />
+                  <div className="portrait-image-slot" aria-busy={portraitStatus === "loading"}>
+                    {portraitStatus !== "loaded" && (
+                      <div className="portrait-loader" role="status">
+                        {portraitStatus === "loading" && <span className="portrait-loader-square" aria-hidden="true" />}
+                        <span>{portraitStatus === "loading" ? "loading portrait..." : "portrait unavailable"}</span>
+                      </div>
+                    )}
+                    <img ref={portraitRef} src="/tamil-dev.webp" alt="Tamil Selvan K, software engineer in Chennai, India" width="640" height="640" decoding="async"
+                      className={portraitStatus === "loaded" ? "portrait-loaded" : "portrait-pending"}
+                      onLoad={() => setPortraitStatus("loaded")} onError={() => setPortraitStatus("error")} />
+                  </div>
                 </motion.div>
                 <div className="portrait-meta portrait-meta-top"><span>PROFILE / 01</span><span>CHENNAI, INDIA</span></div>
                 <div className="portrait-meta portrait-meta-bottom"><span className="portrait-meta-dot" /><span>FULL-STACK · SYSTEMS</span></div>

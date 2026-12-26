@@ -1,42 +1,44 @@
-# Hii, I'm Tamil Selvan K
+# Tamil Selvan K — Portfolio
 
-This repository contains the source code for my **personal portfolio website**, built to showcase my projects, skills, and experience as a **Full Stack Developer (MERN)**.
+A software engineering portfolio focused on full-stack products, backend systems and practical engineering work.
 
-🔗 **Live:**  👉 https://tamil-selvan-k.vercel.app
+**Live:** [tamilselvan-k.me](https://tamilselvan-k.me/)
 
----
+## About me
 
-## 👨‍💻 About Me
+I am an Information Technology undergraduate and software engineer based in Chennai, India. I work across product interfaces, backend services and data systems, with an interest in reliable APIs, asynchronous processing and system design. My work includes education platforms, AI-assisted interview workflows and developer tooling.
 
-I’m a **Full Stack Developer** with hands-on experience building **responsive, scalable web applications** using modern JavaScript technologies.  
-I enjoy working across frontend, backend, and cloud environments, and I’m **eager to learn and grow** through real-world projects and open-source contributions.
+## Selected projects
 
----
+| Project | Focus | Stack |
+| --- | --- | --- |
+| [Placement Readiness Platform](https://github.com/tamil-selvan-k/communication-readiness-platform) | Voice-first interviews, adaptive questioning and assessment | React, Node.js, PostgreSQL, Redis, Groq |
+| [DocGen](https://github.com/tamil-selvan-k/DocGen) | GitHub-driven documentation automation and background jobs | React, TypeScript, Node.js, PostgreSQL, Redis, BullMQ |
+| [GateZentry](https://github.com/tamil-selvan-k/API-Gateway-Rate-Limiter) | API gateway, token bucket rate limiting and load testing | TypeScript, Express, Redis, Prisma, React |
+| [Tekh-bot](https://github.com/tamil-selvan-k/Tekh-bot) | Technical learning assistant with retrieval and LLM orchestration | JavaScript, Python, Flask |
 
-## 🛠 Tech Stack
+## Skills
 
-- **Frontend:** React, JavaScript, HTML, CSS,
-- **Backend:** Node.js, Express  
-- **Databases:** MongoDB, MySQL, AWS RDS  
-- **Cloud & DevOps:** AWS, Docker (basics), CI/CD (basics)
+- **Frontend:** React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS
+- **Backend:** Node.js, Express, REST APIs, authentication, worker threads
+- **Data & messaging:** PostgreSQL, MongoDB, Redis, BullMQ, MySQL
+- **Infrastructure:** AWS, Amplify, EC2, CI/CD, Docker basics, Linux, Git
 
----
+## Run locally
 
-## 🚀 Featured Work
+```bash
+npm ci
+npm run dev
+```
 
-- Smart Travel & Safety Platform (SIH Project)
-- WhatsApp Clone
-- Interactive Web Apps & UI Projects
+```bash
+npm run lint
+npm test
+npm run build
+```
 
-👉 Explore all projects on my GitHub:  
-🔗 https://github.com/tamil-selvan-k?tab=repositories
+## Contact
 
----
-
-## 📬 Contact
-
-- **LinkedIn:** https://www.linkedin.com/in/tamilselvan2007  
-- **Email:** tamilselvan.k.dev@gmail.com
-
----
-> Always learning. Always building. 🚀
+- [LinkedIn](https://www.linkedin.com/in/tamilselvan2007)
+- [GitHub](https://github.com/tamil-selvan-k)
+- tamilselvan.k.dev@gmail.com
