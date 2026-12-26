@@ -380,7 +380,7 @@ function Portfolio() {
                           <span className="portrait-command">$ imv tamil-dev.webp</span>
                           <span className="portrait-terminal-progress">
                             {portraitStatus === "loading" ? (
-                              <span className="portrait-loader-square" aria-label="Loading portrait" />
+                              <span className="portrait-braille-spinner" aria-label="Portrait image loading" />
                             ) : <span>image unavailable</span>}
                           </span>
                         </div>
