@@ -1,8 +1,8 @@
-# Tamil Selvan K — Portfolio
+# Tamil Selvan K - Portfolio
 
 A software engineering portfolio focused on full-stack products, backend systems and practical engineering work.
 
-**Live:** [tamilselvan-k.me](https://tamilselvan-k.me/)
+**Live:** [tamil-selvan-k.vercel.app](https://tamil-selvan-k.vercel.app/)
 
 ## About me
 
