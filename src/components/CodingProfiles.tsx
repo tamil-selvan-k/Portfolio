@@ -14,11 +14,11 @@ const profiles = [
     url: "https://atcoder.jp/users/tamildev",
     color: "#A0A0A0",
   },
-  // {
-  //   name: "Codeforces",
-  //   url: "https://codeforces.com/profile/Tamil_Selvan_K",
-  //   color: "#1F8ACB",
-  // },
+  {
+    name: "Codeforces",
+    url: "https://codeforces.com/profile/Tamil_Selvan_2007",
+    color: "#1F8ACB",
+  },
   {
     name: "HackerRank",
     url: "https://www.hackerrank.com/tamilselvan7",
