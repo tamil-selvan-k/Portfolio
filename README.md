@@ -24,19 +24,6 @@ I am an Information Technology undergraduate and software engineer based in Chen
 - **Data & messaging:** PostgreSQL, MongoDB, Redis, BullMQ, MySQL
 - **Infrastructure:** AWS, Amplify, EC2, CI/CD, Docker basics, Linux, Git
 
-## Run locally
-
-```bash
-npm ci
-npm run dev
-```
-
-```bash
-npm run lint
-npm test
-npm run build
-```
-
 ## Contact
 
 - [LinkedIn](https://www.linkedin.com/in/tamilselvan2007)

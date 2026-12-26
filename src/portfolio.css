@@ -574,7 +574,9 @@
 .portrait-image-slot { position: relative; aspect-ratio: 1 / 1.12; overflow: hidden; background: var(--surface); }
 .portrait-image-slot .portrait-pending { opacity: 0; }
 .portrait-image-slot .portrait-loaded { opacity: 1; }
-.portrait-loader { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: var(--muted); font: 12px "DM Mono", monospace; }
-.portrait-loader-square { width: 26px; height: 26px; border: 2px solid var(--line-strong); border-top-color: var(--accent); border-right-color: var(--accent); animation: portrait-loader-spin 1s linear infinite; }
-@keyframes portrait-loader-spin { to { transform: rotate(360deg); } }
+.portrait-loader { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; color: var(--text); font: 14px "DM Mono", monospace; }
+.portrait-terminal { display: flex; flex-direction: column; gap: 10px; }
+.portrait-terminal-progress { display: flex; align-items: center; min-height: 18px; color: var(--accent); }
+.portrait-loader-square { display: inline-block; width: 16px; height: 16px; border: 1px solid var(--accent); background: var(--accent); animation: portrait-terminal-spin 1s steps(4, end) infinite; }
+@keyframes portrait-terminal-spin { 0% { transform: rotate(0deg) scale(.7); } 25% { transform: rotate(90deg) scale(1); } 50% { transform: rotate(180deg) scale(.7); } 75% { transform: rotate(270deg) scale(1); } 100% { transform: rotate(360deg) scale(.7); } }
 @media (prefers-reduced-motion: reduce) { .portrait-loader-square { animation: none; } }

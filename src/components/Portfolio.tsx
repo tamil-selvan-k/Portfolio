@@ -368,7 +368,7 @@ function Portfolio() {
                 </div>
               </Reveal>
             </div>
-            <Reveal className="hero-visual" delay={0.18}>
+            <div className="hero-visual">
               <div className="portrait-stage">
                 <div className="portrait-orbit" aria-hidden="true" />
                 <span className="portrait-accent-dot" aria-hidden="true" />
@@ -376,11 +376,17 @@ function Portfolio() {
                   <div className="portrait-image-slot" aria-busy={portraitStatus === "loading"}>
                     {portraitStatus !== "loaded" && (
                       <div className="portrait-loader" role="status">
-                        {portraitStatus === "loading" && <span className="portrait-loader-square" aria-hidden="true" />}
-                        <span>{portraitStatus === "loading" ? "loading portrait..." : "portrait unavailable"}</span>
+                        <div className="portrait-terminal">
+                          <span>$imv tamil-dev.webp</span>
+                          <span className="portrait-terminal-progress">
+                            {portraitStatus === "loading" ? (
+                              <span className="portrait-loader-square" aria-label="Loading portrait" />
+                            ) : <span>image unavailable</span>}
+                          </span>
+                        </div>
                       </div>
                     )}
-                    <img ref={portraitRef} src="/tamil-dev.webp" alt="Tamil Selvan K, software engineer in Chennai, India" width="640" height="640" decoding="async"
+                    <img ref={portraitRef} src="/tamil_img.webp" alt="Tamil Selvan K, software engineer in Chennai, India" width="640" height="640" decoding="async"
                       className={portraitStatus === "loaded" ? "portrait-loaded" : "portrait-pending"}
                       onLoad={() => setPortraitStatus("loaded")} onError={() => setPortraitStatus("error")} />
                   </div>
@@ -389,7 +395,7 @@ function Portfolio() {
                 <div className="portrait-meta portrait-meta-bottom"><span className="portrait-meta-dot" /><span>FULL-STACK · SYSTEMS</span></div>
               </div>
               <div className="visual-note"><span className="note-line" /> PRODUCT ENGINEERING · BACKEND SYSTEMS</div>
-            </Reveal>
+            </div>
           </div>
           <div className="hero-bottom page-container"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /><span>01 — 08</span></div>
         </section>
