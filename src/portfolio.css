@@ -575,8 +575,47 @@
 .portrait-image-slot .portrait-pending { opacity: 0; }
 .portrait-image-slot .portrait-loaded { opacity: 1; }
 .portrait-loader { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; color: var(--text); font: 14px "DM Mono", monospace; }
-.portrait-terminal { display: flex; flex-direction: column; gap: 10px; }
-.portrait-terminal-progress { display: flex; align-items: center; min-height: 18px; color: var(--accent); }
-.portrait-loader-square { display: inline-block; width: 16px; height: 16px; border: 1px solid var(--accent); background: var(--accent); animation: portrait-terminal-spin 1s steps(4, end) infinite; }
-@keyframes portrait-terminal-spin { 0% { transform: rotate(0deg) scale(.7); } 25% { transform: rotate(90deg) scale(1); } 50% { transform: rotate(180deg) scale(.7); } 75% { transform: rotate(270deg) scale(1); } 100% { transform: rotate(360deg) scale(.7); } }
-@media (prefers-reduced-motion: reduce) { .portrait-loader-square { animation: none; } }
+.portrait-terminal { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.portrait-command {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid var(--accent);
+  color: var(--text);
+  line-height: 1.35;
+  animation: portrait-command-type 1.15s steps(20, end) forwards, portrait-command-caret .75s step-end infinite;
+}
+.portrait-terminal-progress { display: flex; align-items: center; min-height: 22px; color: var(--accent); }
+.portrait-loader-square {
+  display: inline-grid;
+  place-items: center;
+  width: auto;
+  height: auto;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: 23px/1 "DM Mono", monospace;
+}
+.portrait-loader-square::before {
+  content: "⠋";
+  animation: portrait-braille-spin 1s steps(1, end) infinite;
+}
+@keyframes portrait-command-type { to { width: 20ch; } }
+@keyframes portrait-command-caret { 50% { border-color: transparent; } }
+@keyframes portrait-braille-spin {
+  0% { content: "⠋"; }
+  10% { content: "⠙"; }
+  20% { content: "⠹"; }
+  30% { content: "⠸"; }
+  40% { content: "⠼"; }
+  50% { content: "⠴"; }
+  60% { content: "⠦"; }
+  70% { content: "⠧"; }
+  80% { content: "⠇"; }
+  90%, 100% { content: "⠏"; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-command { width: 20ch; border-right: 3px solid var(--accent); animation: none; }
+  .portrait-loader-square::before { animation: none; }
+}
