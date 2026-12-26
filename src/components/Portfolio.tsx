@@ -111,10 +111,10 @@ const experiences = [
     role: "Software Development Engineer Intern",
     period: "Aug 2026 — Present",
     kind: "Internship",
-    description: "Owned and shipped SODAK's education and training management platform, now serving thousands of users daily. Also contributing to the company's AI-powered placement-readiness platform.",
+    description: "Owned and shipped SODAK's education and training management platform, now serving 1000s of users daily. Also contributing to the company's AI-powered placement-readiness platform.",
     points: [
       "Owned end-to-end delivery of the education and training management site at sodakedutech.in, taking core workflows from implementation through production release.",
-      "Built and shipped PostgreSQL-backed application workflows with Next.js for day-to-day use by thousands of people.",
+      "Built and shipped PostgreSQL-backed application workflows with Next.js for day-to-day use by 1000s of people.",
       "Contributing to the AI placement-readiness platform, shaping the end-to-end interview flow and assessment experience."
     ],
     tags: ["Next.js", "PostgreSQL", "AWS Amplify", "CI/CD", "Agile"]
@@ -171,6 +171,12 @@ function Portfolio() {
   const heroHasExited = useHeroExitedViewport(heroRef);
   const { scrollYProgress } = useScroll();
   const { toast } = useToast();
+  const [portraitStatus, setPortraitStatus] = useState<"loading" | "loaded" | "error">("loading");
+  const portraitRef = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const image = portraitRef.current;
+    if (image?.complete) setPortraitStatus(image.naturalWidth > 0 ? "loaded" : "error");
+  }, []);
   const [theme, setTheme] = useState<Theme>("dark");
   const [introOpen, setIntroOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -362,18 +368,34 @@ function Portfolio() {
                 </div>
               </Reveal>
             </div>
-            <Reveal className="hero-visual" delay={0.18}>
+            <div className="hero-visual">
               <div className="portrait-stage">
                 <div className="portrait-orbit" aria-hidden="true" />
                 <span className="portrait-accent-dot" aria-hidden="true" />
                 <motion.div className="portrait-frame" whileHover={reducedMotion ? undefined : { y: -5, scale: 1.015 }} transition={{ type: "spring", stiffness: 180, damping: 20 }}>
-                  <img src="/tamil_img.webp" alt="Tamil Selvan K, software engineer in Chennai, India" width="640" height="640" decoding="async" />
+                  <div className="portrait-image-slot" aria-busy={portraitStatus === "loading"}>
+                    {portraitStatus !== "loaded" && (
+                      <div className="portrait-loader" role="status">
+                        <div className="portrait-terminal">
+                          <span>$imv tamil-dev.webp</span>
+                          <span className="portrait-terminal-progress">
+                            {portraitStatus === "loading" ? (
+                              <span className="portrait-loader-square" aria-label="Loading portrait" />
+                            ) : <span>image unavailable</span>}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                    <img ref={portraitRef} src="/tamil_img.webp" alt="Tamil Selvan K, software engineer in Chennai, India" width="640" height="640" decoding="async"
+                      className={portraitStatus === "loaded" ? "portrait-loaded" : "portrait-pending"}
+                      onLoad={() => setPortraitStatus("loaded")} onError={() => setPortraitStatus("error")} />
+                  </div>
                 </motion.div>
                 <div className="portrait-meta portrait-meta-top"><span>PROFILE / 01</span><span>CHENNAI, INDIA</span></div>
                 <div className="portrait-meta portrait-meta-bottom"><span className="portrait-meta-dot" /><span>FULL-STACK · SYSTEMS</span></div>
               </div>
               <div className="visual-note"><span className="note-line" /> PRODUCT ENGINEERING · BACKEND SYSTEMS</div>
-            </Reveal>
+            </div>
           </div>
           <div className="hero-bottom page-container"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /><span>01 — 08</span></div>
         </section>

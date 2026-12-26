@@ -31,7 +31,7 @@ try {
   const requiredContent = [
     "Tamil Selvan",
     "SODAK Technology",
-    "serving thousands of users daily",
+    "serving 1000s of users daily",
     "AI-powered placement-readiness platform",
     "Placement Readiness Platform",
     "DocGen",
