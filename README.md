@@ -29,7 +29,7 @@ I enjoy working across frontend, backend, and cloud environments, and I’m **ea
 - Interactive Web Apps & UI Projects
 
 👉 Explore all projects on my GitHub:  
-🔗 https://github.com/tamil-selvan-k
+🔗 https://github.com/tamil-selvan-k?tab=repositories
 
 ---
 
